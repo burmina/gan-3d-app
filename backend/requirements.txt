@@ -1,0 +1,28 @@
+fastapi
+uvicorn
+sqlalchemy
+alembic
+psycopg2-binary
+pydantic-settings
+pydantic[email]
+email-validator
+redis
+celery
+python-multipart
+passlib[bcrypt]
+bcrypt==4.2.1
+python-jose[cryptography]
+
+# ── 3D / ML ────────────────────────────────────────────────────────────────────
+trimesh
+numpy
+pillow
+
+# ── Stable Fast 3D (image-to-3D model) ─────────────────────────────────────────
+# Install these separately (large downloads):
+#   python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   python -m pip install transformers
+#   python -m pip install "stable-fast-3d @ git+https://github.com/Stability-AI/stable-fast-3d.git"
+#
+# Optional (background removal):
+#   python -m pip install rembg

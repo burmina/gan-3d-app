@@ -1,0 +1,3234 @@
+<!-- Aether3D | Main Workspace -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether3D | Generative AI for 3D Assets</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#00e639",
+                    "primary-container": "#00f0ff",
+                    "surface": "#131314",
+                    "on-secondary-fixed-variant": "#00530e",
+                    "surface-container": "#201f20",
+                    "surface-container-highest": "#353436",
+                    "error": "#ffb4ab",
+                    "on-surface": "#e5e2e3",
+                    "surface-bright": "#3a393a",
+                    "on-tertiary-fixed-variant": "#474649",
+                    "on-background": "#e5e2e3",
+                    "on-primary-fixed": "#002022",
+                    "on-secondary-container": "#007117",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#7df4ff",
+                    "surface-container-low": "#1c1b1c",
+                    "tertiary-fixed": "#e5e1e4",
+                    "on-primary-fixed-variant": "#004f54",
+                    "surface-container-high": "#2a2a2b",
+                    "on-error": "#690005",
+                    "on-surface-variant": "#b9cacb",
+                    "background": "#131314",
+                    "inverse-on-surface": "#313031",
+                    "inverse-primary": "#006970",
+                    "on-tertiary": "#303032",
+                    "on-secondary-fixed": "#002203",
+                    "tertiary-container": "#dbd8db",
+                    "on-tertiary-container": "#5f5e60",
+                    "secondary": "#ecffe3",
+                    "inverse-surface": "#e5e2e3",
+                    "primary": "#dbfcff",
+                    "tertiary": "#f8f4f7",
+                    "primary-fixed-dim": "#00dbe9",
+                    "tertiary-fixed-dim": "#c8c6c8",
+                    "on-primary-container": "#006970",
+                    "secondary-container": "#13ff43",
+                    "on-primary": "#00363a",
+                    "surface-tint": "#00dbe9",
+                    "on-tertiary-fixed": "#1b1b1d",
+                    "outline": "#849495",
+                    "secondary-fixed": "#72ff70",
+                    "surface-variant": "#353436",
+                    "error-container": "#93000a",
+                    "outline-variant": "#3b494b",
+                    "on-secondary": "#003907",
+                    "surface-dim": "#131314",
+                    "surface-container-lowest": "#0e0e0f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "gutter": "16px",
+                    "sidebar-width": "280px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "toolbar-height": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "code-md": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0B;
+            color: #e5e2e3;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(20, 20, 22, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .active-glow {
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4));
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at center, rgba(0, 240, 255, 0.05) 0%, transparent 70%);
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.2);
+            border-radius: 10px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Ambient Shader Background -->
+<div class="fixed inset-0 z-0 pointer-events-none opacity-40">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+    float noise = sin(uv.x * 10.0 + u_time) * cos(uv.y * 10.0 + u_time * 0.5);
+    vec3 color1 = vec3(0.039, 0.039, 0.043); // Dark background
+    vec3 color2 = vec3(0.05, 0.07, 0.1); // Subtle blue tint
+    vec3 finalColor = mix(color1, color2, noise * 0.2 + 0.1);
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+</div>
+<!-- Navigation Header (from Shared Components JSON Logic) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-gutter w-full h-toolbar-height bg-surface/80 backdrop-blur-xl dark:bg-surface/80 border-b border-white/10">
+<div class="flex items-center gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-primary-container tracking-tighter">Aether3D</span>
+</div>
+<nav class="hidden md:flex items-center gap-xl">
+<a class="text-primary-container font-bold font-label-caps text-label-caps transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-medium font-label-caps text-label-caps hover:bg-surface-bright/50 transition-colors duration-200 px-sm py-xs rounded" href="#">Models</a>
+<a class="text-on-surface-variant font-medium font-label-caps text-label-caps hover:bg-surface-bright/50 transition-colors duration-200 px-sm py-xs rounded" href="#">Editor</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform text-on-surface-variant hover:text-primary-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="active:scale-95 transition-transform text-on-surface-variant hover:text-primary-container">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full border border-white/10 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional user profile avatar in a minimalist tech style, featuring a sleek, abstract geometric representation of a person with a cool cyan and obsidian color scheme, consistent with a high-end 3D software environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpb3FjPzPPU3eZwSDldylB8yTJMTE08RUMCLIqyPl-f6OAQ-XplBip0r-T0J4N1GJxqg8B40PqG9vjg9tv61xOAZTyIPdcfWNuUk42Qr4D2mFjOn12o_xMUDkRj0mac_0mx0DMoEV_8vO4yeWmlFN-DoJ_J8sFNuz6LttoOGhQSdfzDt5coC7GdmYxUtyGC2eZtn-FGKPU8_q8oFBHJ-BG5lXPlIVFig5FiGFjn3OD383iCxhNZMI0_m3HjkBp_0JdA3yL4hpCuZ45"/>
+</div>
+</div>
+</header>
+<main class="relative z-10 pt-toolbar-height">
+<!-- Hero Section -->
+<section class="min-h-[921px] flex flex-col md:flex-row items-center px-gutter md:px-xl py-xl gap-xl hero-gradient overflow-hidden">
+<div class="w-full md:w-1/2 flex flex-col items-start space-y-lg">
+<div class="inline-flex items-center gap-xs px-sm py-base rounded-full bg-primary-container/10 border border-primary-container/20 text-primary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-caps text-[10px] tracking-widest uppercase">Version 2.4.0 Stable</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg md:text-6xl text-on-surface max-w-2xl leading-tight">
+<span class="text-primary-container">Aether3D:</span> Generative AI for 3D Assets
+                </h1>
+<p class="text-body-md text-on-surface-variant max-w-lg">
+                    Transform your creative workflow with our high-performance 3D Generative AI environment. Recede into a sophisticated dark studio and let computational power drive your artistic vision.
+                </p>
+<div class="flex flex-wrap gap-md pt-md">
+<button class="px-xl py-md bg-primary-container text-on-primary-fixed font-bold font-label-caps text-label-caps rounded active:scale-95 transition-all active-glow hover:brightness-110">
+                        Start Generating
+                    </button>
+<button class="px-xl py-md bg-transparent border border-white/20 text-on-surface font-medium font-label-caps text-label-caps rounded hover:bg-white/5 transition-all active:scale-95">
+                        Documentation
+                    </button>
+</div>
+<div class="grid grid-cols-3 gap-lg pt-xl w-full border-t border-white/5">
+<div>
+<div class="font-headline-md text-headline-md text-primary-fixed-dim">2.4s</div>
+<div class="font-label-caps text-label-caps opacity-50">AVG GENERATION</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-primary-fixed-dim">4K</div>
+<div class="font-label-caps text-label-caps opacity-50">TEX RESOLUTION</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-primary-fixed-dim">V-GAN</div>
+<div class="font-label-caps text-label-caps opacity-50">ENGINE CORE</div>
+</div>
+</div>
+</div>
+<!-- Large Interactive 3D Preview -->
+<div class="w-full md:w-1/2 h-[400px] md:h-[600px] relative">
+<div class="absolute inset-0 glass-panel rounded-xl overflow-hidden active-glow border-primary-container/30">
+<div class="absolute top-4 left-4 z-20 flex flex-col gap-2">
+<div class="px-2 py-1 bg-black/50 backdrop-blur-md rounded border border-white/10 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim animate-pulse"></span>
+<span class="font-code-md text-[10px] text-white">INTERACTIVE VIEWPORT</span>
+</div>
+</div>
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+container.appendChild(renderer.domElement);
+
+// Create a more "generative" looking object - a wireframe octahedron within a glass sphere
+const geometry = new THREE.OctahedronGeometry(1, 2);
+const material = new THREE.MeshPhongMaterial({
+    color: 0x00F0FF,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.8
+});
+const octahedron = new THREE.Mesh(geometry, material);
+scene.add(octahedron);
+
+const outerGeo = new THREE.SphereGeometry(1.2, 32, 32);
+const outerMat = new THREE.MeshPhongMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.1,
+    wireframe: false
+});
+const sphere = new THREE.Mesh(outerGeo, outerMat);
+scene.add(sphere);
+
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0x404040));
+
+camera.position.z = 3;
+
+function animate() {
+    requestAnimationFrame(animate);
+    octahedron.rotation.x += 0.005;
+    octahedron.rotation.y += 0.01;
+    sphere.rotation.y -= 0.002;
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+<!-- Viewport Controls HUD -->
+<div class="absolute bottom-4 right-4 z-20 flex gap-2">
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-sm">orbit</span>
+</button>
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-sm">zoom_in</span>
+</button>
+<button class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-sm">fullscreen</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- "How it Works" Section (Bento Style) -->
+<section class="px-gutter md:px-xl py-24 relative overflow-hidden">
+<div class="flex flex-col items-center mb-16 space-y-md">
+<h2 class="font-headline-lg text-headline-lg text-center">Seamless Workflow Integration</h2>
+<div class="h-1 w-24 bg-primary-container"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter max-w-7xl mx-auto">
+<!-- Step 1: Input Data -->
+<div class="md:col-span-4 glass-panel p-lg rounded-xl flex flex-col justify-between hover:border-primary-container/40 transition-all group">
+<div class="space-y-md">
+<div class="w-12 h-12 flex items-center justify-center rounded bg-surface-container-highest group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary-container">input</span>
+</div>
+<h3 class="font-headline-md text-headline-md">1. Input Data</h3>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+                            Upload reference images, mesh clouds, or provide descriptive prompts. Our AI interprets multifaceted data streams to understand your structural requirements.
+                        </p>
+</div>
+<div class="mt-lg pt-lg border-t border-white/5">
+<ul class="space-y-2 font-code-md text-[12px] opacity-60">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">check</span> Multi-format support (OBJ, FBX, GLTF)</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-xs">check</span> Semantic prompt engine</li>
+</ul>
+</div>
+</div>
+<!-- Step 2: AI Generation (Large Hero Card) -->
+<div class="md:col-span-8 glass-panel p-lg rounded-xl bg-gradient-to-br from-primary-container/5 to-transparent border-primary-container/20 relative overflow-hidden group">
+<div class="flex flex-col md:flex-row gap-lg h-full">
+<div class="flex-1 space-y-md z-10">
+<div class="w-12 h-12 flex items-center justify-center rounded bg-primary-container/20">
+<span class="material-symbols-outlined text-primary-container">neurology</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg">2. AI Generation (GAN)</h3>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                                Our proprietary Generative Adversarial Network (V-GAN) synthesizes high-fidelity 3D geometry and PBR materials in real-time, optimized for dark studio performance.
+                            </p>
+<div class="flex gap-4 pt-4">
+<div class="px-sm py-xs bg-surface-container-highest rounded font-code-md text-[10px] uppercase tracking-widest text-primary-fixed-dim">LATENT DIFFUSION</div>
+<div class="px-sm py-xs bg-surface-container-highest rounded font-code-md text-[10px] uppercase tracking-widest text-primary-fixed-dim">MESH REFINEMENT</div>
+</div>
+</div>
+<div class="flex-1 relative min-h-[200px] md:min-h-full rounded-lg overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 bg-cover bg-center opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="A sophisticated technical visualization of an AI neural network generating a complex 3D metallic object. Glowing cyan data lines connect floating vertices in a dark, infinite space, with high-contrast lighting highlighting the precision of the generative process. The scene feels futuristic and high-tech." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5qgpMneYlDp09z7u_-yONgRYzsPpixQ8ygjU-9le62_ggTZ7W_eARqkT3DFEuPSNptRRMYO0VlJX0ipxP1Bfsq5N8pCG1-0-Tyz0vmj7phsrLZYXdcO3nd9F08YgKz-wlTBusRpTNwnGMNJrqyaJZ_mK4LiEn9-ipVMFfWlhyJ5DD4aXDyTYbLNDTMw7cirubL6uFnjHs5oEDW_L8uzGM-pixMIK1IQTEG7K3adLWAiSukY6IbbnauAyzLHn1E5L62XSbptLgiwzm')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 h-1 bg-surface-container rounded overflow-hidden">
+<div class="h-full bg-primary-container active-glow w-2/3 animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3: Edit & Export -->
+<div class="md:col-span-12 glass-panel p-lg rounded-xl flex flex-col md:flex-row items-center justify-between gap-xl hover:border-primary-container/40 transition-all">
+<div class="space-y-md max-w-xl">
+<div class="w-12 h-12 flex items-center justify-center rounded bg-surface-container-highest">
+<span class="material-symbols-outlined text-primary-container">file_export</span>
+</div>
+<h3 class="font-headline-md text-headline-md">3. Edit &amp; Export</h3>
+<p class="text-body-md text-on-surface-variant">
+                            Fine-tune topology, adjust material nodes, and export production-ready assets directly to your pipeline. One-click integration with major DCC tools.
+                        </p>
+</div>
+<div class="flex flex-wrap gap-md justify-center">
+<div class="flex flex-col items-center p-md bg-surface-container rounded-lg border border-white/5 w-24">
+<span class="material-symbols-outlined text-2xl mb-2">earth_engine</span>
+<span class="font-label-caps text-[10px]">UNREAL</span>
+</div>
+<div class="flex flex-col items-center p-md bg-surface-container rounded-lg border border-white/5 w-24">
+<span class="material-symbols-outlined text-2xl mb-2">edit</span>
+<span class="font-label-caps text-[10px]">UNITY</span>
+</div>
+<div class="flex flex-col items-center p-md bg-surface-container rounded-lg border border-white/5 w-24">
+<span class="material-symbols-outlined text-2xl mb-2">blender</span>
+<span class="font-label-caps text-[10px]">BLENDER</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Project Spotlight Section (Asymmetric) -->
+<section class="px-gutter md:px-xl py-24 bg-surface-container-lowest/50">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-xl items-center">
+<div class="lg:w-1/3 space-y-md">
+<span class="font-label-caps text-label-caps text-primary-container">COMMUNITY SHOWCASE</span>
+<h2 class="font-headline-lg text-headline-lg">Infinite Creative Possibilities</h2>
+<p class="text-body-md text-on-surface-variant">
+                        Our users are pushing the boundaries of what's possible with generative 3D. Explore models ranging from biological entities to futuristic industrial architecture.
+                    </p>
+<button class="flex items-center gap-xs font-label-caps text-label-caps text-primary-container group">
+                        VIEW ALL MODELS 
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<div class="lg:w-2/3 grid grid-cols-2 md:grid-cols-3 gap-md">
+<div class="aspect-square glass-panel rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A highly detailed 3D model of a futuristic robotic eye, showing intricate mechanical parts, glowing internal sensors, and realistic metallic textures. Rendered in a dark studio setting with electric cyan accents and sharp focus on the central lens." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb7BefVv1f-ErK2Yg1XG2afiPhGv2bXiucGawGb7MNFJIkkTfZVxS9BXbg3zc3cI3BO6GxAaijuWoBhyy3GGUE3IkaUqcwAx7aNP38ix8mGydtDl4Vuta2XH62By5U2zD7qpyszVLhQROG9hGbhkcQ-i62hsr7rA0n34JhNXONWKArwPA313glk-LJHNu7_H3_0z7wm6CpeePetVjitRZmLtX-y5HEp-Npor3ORpb7tYCvzpoITAvOjLQrhkgB5J09lbzjg-ZA0ULc"/>
+</div>
+<div class="aspect-[3/4] glass-panel rounded-lg overflow-hidden group md:mt-12">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An organic 3D sculpture of a crystalline organism, with semi-transparent emerald facets and glowing internal light. The aesthetic is clean and futuristic, presented as a professional asset preview in a dark environment with subtle rim lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTfNn1nFro6Wm0MKUzyg-6elvFOBR_xJ7H_R1HPsWPRVNOa0aUvau02JjcrrJG1496C7Hs1m_UHy61PIxRQCaXzn-aFAofrZBZqNH3H8LUOK4AEIOI70lhvjWjxN8pVk3abDNN2KCuGw7g1LheJ8D8tLm2irwBEk21B24cUYCl5Url57_7lGl8Ao-3E7H-t1uHD-yB450ke-i4dKAkzm_JUc3S1m9bWXjrfhO8Vpt8CEJBKab6g8WfAeSry4QOoNfDd2gzsvAy7XVC"/>
+</div>
+<div class="aspect-square glass-panel rounded-lg overflow-hidden group">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A 3D model of a sleek aerospace engine component, showcasing high-precision engineering details and a polished obsidian finish. The lighting emphasizes the complex geometry and the matte black surfaces of a high-tech generative design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSY_7lrFudf-LVHE1xXtCBWkKDqbrV_GKgZrRleOZstvtlvPGpdCqR-lWgjyS4uBCAgdJhjvpBiBhO4ldALbehzLh4BYbftTdw2qj2FkL7y8F9s1jT-PMx6a9IuDT4BHkEmW7URa9hfYLRGmi32gHLGXoBDgbmo91DyIMsX2_aLOHNN46y0yRD2oDgeSZbZzptLC_r7mJENMBw4p0XY53W21npc2_bnqrY86URAmzSvIyGBmQhDwhIbsdUmfNZI5Tu2KrCS_X62Ach"/>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-gutter py-24 flex justify-center">
+<div class="w-full max-w-4xl glass-panel p-xl rounded-2xl relative overflow-hidden text-center space-y-lg border-primary-container/30">
+<div class="absolute -top-24 -left-24 w-64 h-64 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -right-24 w-64 h-64 bg-primary-container/10 rounded-full blur-3xl"></div>
+<h2 class="font-headline-lg text-headline-lg relative z-10">Ready to redefine 3D creation?</h2>
+<p class="text-body-md text-on-surface-variant relative z-10 max-w-xl mx-auto">
+                    Join thousands of artists and developers using Aether3D to accelerate their pipelines and unlock new creative frontiers.
+                </p>
+<div class="relative z-10 pt-md">
+<button class="px-12 py-4 bg-primary-container text-on-primary-fixed font-bold font-label-caps text-label-caps rounded-full active-glow hover:scale-105 transition-all">
+                        Get Started for Free
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="px-gutter py-xl border-t border-white/5 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-xl">
+<div class="space-y-md">
+<span class="font-headline-md text-headline-md font-bold text-primary-container tracking-tighter">Aether3D</span>
+<p class="text-body-sm text-on-surface-variant max-w-xs">
+                    The next generation of asset creation powered by advanced Generative Adversarial Networks.
+                </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-xl">
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps opacity-40">Product</span>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">Features</a>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">Pricing</a>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">V-GAN Core</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps opacity-40">Resources</span>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">Docs</a>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">API Reference</a>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">Community</a>
+</div>
+<div class="flex flex-col gap-sm">
+<span class="font-label-caps text-label-caps opacity-40">Company</span>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">About</a>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">Careers</a>
+<a class="text-body-sm hover:text-primary-container transition-colors" href="#">Privacy</a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-xl mt-xl border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-md">
+<span class="font-code-md text-[12px] opacity-40">© 2024 Aether3D Technologies Inc. All rights reserved.</span>
+<div class="flex gap-md">
+<span class="material-symbols-outlined opacity-40 hover:opacity-100 cursor-pointer">public</span>
+<span class="material-symbols-outlined opacity-40 hover:opacity-100 cursor-pointer">chat</span>
+<span class="material-symbols-outlined opacity-40 hover:opacity-100 cursor-pointer">code</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for mouse parallax on glass panels
+        document.querySelectorAll('.glass-panel').forEach(panel => {
+            panel.addEventListener('mousemove', e => {
+                const rect = panel.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                panel.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            panel.addEventListener('mouseleave', () => {
+                panel.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+            });
+        });
+    </script>
+</body></html>
+
+<!-- Design System -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether3D - Texture Studio Editor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#00e639",
+                        "primary-container": "#00f0ff",
+                        "surface": "#131314",
+                        "on-secondary-fixed-variant": "#00530e",
+                        "surface-container": "#201f20",
+                        "surface-container-highest": "#353436",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e5e2e3",
+                        "surface-bright": "#3a393a",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-background": "#e5e2e3",
+                        "on-primary-fixed": "#002022",
+                        "on-secondary-container": "#007117",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#7df4ff",
+                        "surface-container-low": "#1c1b1c",
+                        "tertiary-fixed": "#e5e1e4",
+                        "on-primary-fixed-variant": "#004f54",
+                        "surface-container-high": "#2a2a2b",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#b9cacb",
+                        "background": "#131314",
+                        "inverse-on-surface": "#313031",
+                        "inverse-primary": "#006970",
+                        "on-tertiary": "#303032",
+                        "on-secondary-fixed": "#002203",
+                        "tertiary-container": "#dbd8db",
+                        "on-tertiary-container": "#5f5e60",
+                        "secondary": "#ecffe3",
+                        "inverse-surface": "#e5e2e3",
+                        "primary": "#dbfcff",
+                        "tertiary": "#f8f4f7",
+                        "primary-fixed-dim": "#00dbe9",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "on-primary-container": "#006970",
+                        "secondary-container": "#13ff43",
+                        "on-primary": "#00363a",
+                        "surface-tint": "#00dbe9",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "outline": "#849495",
+                        "secondary-fixed": "#72ff70",
+                        "surface-variant": "#353436",
+                        "error-container": "#93000a",
+                        "outline-variant": "#3b494b",
+                        "on-secondary": "#003907",
+                        "surface-dim": "#131314",
+                        "surface-container-lowest": "#0e0e0f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter": "16px",
+                        "sidebar-width": "280px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "toolbar-height": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0B;
+            color: #e5e2e3;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-panel {
+            background: rgba(20, 20, 22, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .active-glow {
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4));
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #353436;
+            border-radius: 2px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            background: #00f0ff;
+            cursor: pointer;
+            margin-top: -4px;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #353436;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<header class="bg-surface/80 backdrop-blur-xl dark:bg-surface/80 border-b border-white/10 flex justify-between items-center px-gutter w-full h-toolbar-height fixed top-0 z-50">
+<div class="flex items-center gap-lg">
+<span class="font-headline-md text-headline-md font-bold text-primary-container tracking-tighter">Aether3D</span>
+<div class="hidden md:flex items-center gap-md ml-lg">
+<span class="text-on-surface-variant font-medium hover:bg-surface-bright/50 transition-colors duration-200 px-sm py-xs rounded cursor-pointer">Project Alpha</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">chevron_right</span>
+<span class="text-primary-container font-bold px-sm py-xs rounded transition-transform active:scale-95">Texture Studio</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs mr-md">
+<button class="bg-surface-container-high hover:bg-surface-bright/50 text-on-surface px-sm py-1 rounded border border-white/5 flex items-center gap-xs transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span class="font-label-caps text-label-caps">Save Version</span>
+</button>
+<button class="bg-primary-container text-on-primary-fixed px-sm py-1 rounded font-bold flex items-center gap-xs transition-all active:scale-95 active-glow">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span class="font-label-caps text-label-caps uppercase">Export to PBR</span>
+</button>
+</div>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary-container transition-colors">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary-container transition-colors">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary-container/30">
+<img class="w-full h-full object-cover" data-alt="A professional user profile picture featuring a high-tech aesthetic. A young designer with stylish glasses and modern headphones looking at a screen reflecting cyan and magenta lights. The setting is a dimly lit, professional 3D design studio with blurred computer monitors in the background, creating a shallow depth of field. High-end, technical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoXFgwmyxUMldif7jjxX8M0KKuBvdbGtbW0g0WCUbE4mARGqhxppq6MWzzXn0eBuUkjegafnBoppBJofj4JbPwXM4sq-ZVY5ZSHqJt_iJhZES_44RQFPI2tBkEoI4ByMU__SfGPwoQDOl9STDEsg5xXoBkGc1DPe55JjYfSyOI49erCP2wBjDqIPwImrMitbq6wM6KSMlfqhy0MgrlSwjZYtAWkqjSidRZwNR2uVhpDwg_rYmjHxT91r7n3Q92AAGGvkGZVoaq5Z6X"/>
+</div>
+</div>
+</div>
+</header>
+<div class="flex-1 mt-toolbar-height flex overflow-hidden relative">
+<!-- SideNavBar (Left: Asset Library) -->
+<aside class="w-sidebar-width bg-surface-container-lowest/90 backdrop-blur-2xl border-r border-white/10 flex flex-col h-full z-40">
+<div class="p-md border-b border-white/5">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-sm">Asset Library</h2>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-white/10 rounded-lg px-lg py-xs text-body-sm focus:outline-none focus:border-primary-container/40" placeholder="Search Materials..." type="text"/>
+<span class="material-symbols-outlined absolute left-2 top-1.5 text-on-surface-variant text-[18px]">search</span>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-md space-y-lg">
+<!-- Material Category -->
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant/60 mb-md">Smart Materials</h3>
+<div class="grid grid-cols-2 gap-sm">
+<!-- Material Card -->
+<div class="group cursor-pointer">
+<div class="aspect-square glass-panel rounded-lg mb-xs relative overflow-hidden border border-white/5 group-hover:border-primary-container/50 transition-all">
+<div class="w-full h-full bg-cover" data-alt="Close up high resolution texture of brushed dark industrial steel with fine micro-scratches and oil stains. Cinematic lighting highlighting the metallic sheen and roughness. Dark atmospheric setting for 3D PBR material library." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBaS5yWaQJJkp0cGR-6yDyaQFdzIclc75y7hyrNSfVnjI1f6Qua-avClXP4nBJzpVIpKvE40DJstufuVvlqnk_mFe-v4oVvkFYBTgf08yKs7AXyGMXUzlLzE7KXECHiIZQybFTJB-rAdKrjiZvhN4IZ1tU7yg6oGGAeXvdmiuiBf4vY6-Qe-pYpfjBbeAm-PnrU7zhm2SwQ-1k6o5iL5CJCtTsE-v2doZVYHVZCHg4281ujJ4N_-mu0ddX7B_GJ0AIStttLdGrd2RcP')"></div>
+<div class="absolute inset-0 bg-primary-container/0 group-hover:bg-primary-container/10 transition-colors"></div>
+</div>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Industrial Steel</span>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square glass-panel rounded-lg mb-xs relative overflow-hidden border border-white/5 group-hover:border-primary-container/50 transition-all">
+<div class="w-full h-full bg-cover" data-alt="High detail carbon fiber weave texture with a glossy clear coat reflecting studio softbox lights. Technical obsidian black and grey pattern. Immersive 3D generative AI environment material asset." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0wOhZHZhaR_u7qnxqNpLQhz2T3bQnByCWX5AUiWGOk3Egj2y1U405qMmDTAHp3ewublIocTR9qiQ9nqO4eORilmmXpPhoYg-ly03N-LAF-4MbWiOTFuz_wqv_ushx204gmsC45BgCs9LAAuHVjEg2cRbgw0FCOTM-YSigWRaOVCo5F8dvysIxIEs3EzFSpuAjxqwUBF9Dc1jaw6n1H75tthdKR6HoiXj7tlZ2HZEKrRDa2OXtJu83tLZPKHe_eDn9IfCm8xlO0pcS')"></div>
+</div>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Carbon Fiber</span>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square glass-panel rounded-lg mb-xs relative overflow-hidden border border-white/5 group-hover:border-primary-container/50 transition-all">
+<div class="w-full h-full bg-cover" data-alt="Cyberpunk style circuit board material with glowing cyan neon traces and matte black substrate. High-end technical precision for futuristic 3D assets. Deep depth and luminescence." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCW3M6R2lzYpzKVX2lML68F1Ct2L1VSJIR15w2sl5uPgQoPK33wh97V2hehW60OYFL1nRY_JY8K1XWiGYj9xI0dlIEkTKoSc5qRrkoe-cp5SbwXIHH8ekvjp8X9hKxRh130Wi7Ia4nRAQbKCoJGOA3KqgZdAWRv0-ge9i9FcZulGgBqLxROUCgyDWWVh0eDLNivC6-ny0G7nc6tE4ray2C30A7QGBfIuBGWZ6NLQgBptIwdbKON38zj2FcdzrxQ0-OBoByDVCbkZxhj')"></div>
+</div>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Cyber Circuit</span>
+</div>
+<div class="group cursor-pointer">
+<div class="aspect-square glass-panel rounded-lg mb-xs relative overflow-hidden border border-white/5 group-hover:border-primary-container/50 transition-all">
+<div class="w-full h-full bg-cover" data-alt="Rough volcanic basalt rock texture with intricate cracks and porous surface details. Stark studio lighting on a dark obsidian background. Hyper-realistic material for PBR texturing workflow." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAb476ICWLYVP0KUftW-xPEPvXuQTB1KW70lvBXrRfZ8lCiDbYEZT3SUUSoBJN16mq2JugFICMcQhc1pkF5IWiOFRPfsTGGVqPnRcXX1OAmAR8mE9Lme9-mbrI8-92Ct47VvNFEpROueh3keLwQt0OLrCEHinkAqyiNfuBUh3yQaWjg--5ItVVDkwWsalAGtOSNyCjLab5mL_SKLOVGZPvaLZE8hIcfdsE4AUx1UYle0SpBYwLNNQFbbNIU_xTbKGggJrIWqOsdthCz')"></div>
+</div>
+<span class="text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Porous Basalt</span>
+</div>
+</div>
+</div>
+<!-- Texture Decals -->
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant/60 mb-md">Procedural Decals</h3>
+<div class="space-y-sm">
+<div class="flex items-center gap-md p-xs glass-panel rounded hover:bg-surface-bright/20 cursor-pointer transition-colors border border-transparent hover:border-white/5">
+<div class="w-10 h-10 bg-white/5 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">grain</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface font-medium">Noise Cloud A</p>
+<p class="text-label-caps text-on-surface-variant/50">Frequency: 0.85</p>
+</div>
+</div>
+<div class="flex items-center gap-md p-xs glass-panel rounded hover:bg-surface-bright/20 cursor-pointer transition-colors border border-transparent hover:border-white/5">
+<div class="w-10 h-10 bg-white/5 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">grid_view</span>
+</div>
+<div>
+<p class="text-body-sm text-on-surface font-medium">Hex Grid Alpha</p>
+<p class="text-label-caps text-on-surface-variant/50">Tiling: 12x12</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom CTA -->
+<div class="p-md border-t border-white/10 bg-surface-container-lowest">
+<button class="w-full py-xs rounded border border-primary-container/40 text-primary-container font-label-caps text-label-caps hover:bg-primary-container/10 transition-all active:scale-95">
+                    Import Custom Assets
+                </button>
+</div>
+</aside>
+<!-- Main Content Area: 3D Viewport -->
+<main class="flex-1 relative bg-background overflow-hidden">
+<!-- 3D Canvas Placeholder -->
+<div class="absolute inset-0 z-0">
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+container.appendChild(renderer.domElement);
+
+// Create a more "generative" looking object - a wireframe octahedron within a glass sphere
+const geometry = new THREE.OctahedronGeometry(1, 2);
+const material = new THREE.MeshPhongMaterial({
+    color: 0x00F0FF,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.8
+});
+const octahedron = new THREE.Mesh(geometry, material);
+scene.add(octahedron);
+
+const outerGeo = new THREE.SphereGeometry(1.2, 32, 32);
+const outerMat = new THREE.MeshPhongMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.1,
+    wireframe: false
+});
+const sphere = new THREE.Mesh(outerGeo, outerMat);
+scene.add(sphere);
+
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0x404040));
+
+camera.position.z = 3;
+
+function animate() {
+    requestAnimationFrame(animate);
+    octahedron.rotation.x += 0.005;
+    octahedron.rotation.y += 0.01;
+    sphere.rotation.y -= 0.002;
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+</div>
+<!-- Viewport Overlay Controls -->
+<div class="absolute bottom-lg left-1/2 -translate-x-1/2 z-20 flex items-center gap-md bg-surface-container/60 backdrop-blur-xl p-xs rounded-full border border-white/10 shadow-2xl">
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 text-on-surface transition-colors active:scale-90" title="Brush">
+<span class="material-symbols-outlined">brush</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 text-on-surface transition-colors active:scale-90" title="Eraser">
+<span class="material-symbols-outlined">auto_fix_normal</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 text-on-surface transition-colors active:scale-90" title="Fill">
+<span class="material-symbols-outlined">format_color_fill</span>
+</button>
+<div class="w-px h-6 bg-white/10 mx-xs"></div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 text-on-surface transition-colors active:scale-90" title="Select">
+<span class="material-symbols-outlined">near_me</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/10 text-on-surface transition-colors active:scale-90" title="Orbit">
+<span class="material-symbols-outlined">orbit</span>
+</button>
+</div>
+<!-- Gizmo Helper -->
+<div class="absolute top-lg right-lg z-20 flex flex-col gap-sm">
+<div class="w-12 h-12 glass-panel rounded-lg flex items-center justify-center text-on-surface-variant font-label-caps">
+                    PERSP
+                </div>
+<div class="flex flex-col bg-surface-container/40 backdrop-blur-lg rounded-lg border border-white/5 overflow-hidden">
+<button class="p-2 hover:bg-white/10 text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[18px]">add</span></button>
+<button class="p-2 hover:bg-white/10 text-on-surface-variant hover:text-on-surface transition-colors border-t border-white/5"><span class="material-symbols-outlined text-[18px]">remove</span></button>
+</div>
+</div>
+</main>
+<!-- Right Panel: Texture Tools & Layers -->
+<aside class="w-sidebar-width bg-surface-container-lowest border-l border-white/10 flex flex-col h-full z-40 overflow-hidden">
+<!-- Layers Section -->
+<div class="flex-1 flex flex-col min-h-0 border-b border-white/10">
+<div class="p-md flex items-center justify-between">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Texture Layers</h2>
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-110 transition-transform">add_box</span>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar px-md pb-md space-y-sm">
+<!-- Layer Item (Active) -->
+<div class="p-sm glass-panel border border-primary-container/40 rounded-lg flex items-center gap-sm active-glow">
+<span class="material-symbols-outlined text-primary-container text-[18px]">visibility</span>
+<div class="flex-1">
+<p class="text-body-sm text-on-surface font-semibold">Base Color</p>
+<p class="text-[10px] text-primary-container/60 font-label-caps uppercase">PBR Primary</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] cursor-grab">drag_indicator</span>
+</div>
+<!-- Layer Item -->
+<div class="p-sm bg-surface-container-low border border-white/5 hover:border-white/20 rounded-lg flex items-center gap-sm transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[18px]">visibility</span>
+<div class="flex-1">
+<p class="text-body-sm text-on-surface-variant group-hover:text-on-surface">Normal Map</p>
+<p class="text-[10px] text-on-surface-variant/30 font-label-caps uppercase">Surface Detail</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[18px] cursor-grab">drag_indicator</span>
+</div>
+<!-- Layer Item -->
+<div class="p-sm bg-surface-container-low border border-white/5 hover:border-white/20 rounded-lg flex items-center gap-sm transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[18px]">visibility</span>
+<div class="flex-1">
+<p class="text-body-sm text-on-surface-variant group-hover:text-on-surface">Roughness</p>
+<p class="text-[10px] text-on-surface-variant/30 font-label-caps uppercase">Specular</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[18px] cursor-grab">drag_indicator</span>
+</div>
+<!-- Layer Item -->
+<div class="p-sm bg-surface-container-low border border-white/5 hover:border-white/20 rounded-lg flex items-center gap-sm transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[18px]">visibility_off</span>
+<div class="flex-1">
+<p class="text-body-sm text-on-surface-variant group-hover:text-on-surface">Metallic</p>
+<p class="text-[10px] text-on-surface-variant/30 font-label-caps uppercase">Reflectance</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant/50 text-[18px] cursor-grab">drag_indicator</span>
+</div>
+</div>
+</div>
+<!-- Tools & Properties Section -->
+<div class="p-md space-y-lg bg-surface-container/30">
+<!-- Color Picker Placeholder -->
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-sm">Active Color</h3>
+<div class="h-32 w-full rounded-lg relative overflow-hidden cursor-crosshair border border-white/10 mb-sm" style="background: linear-gradient(to right, #fff, transparent), linear-gradient(to top, #000, transparent), #00f0ff;">
+<div class="absolute top-1/4 left-3/4 w-3 h-3 border-2 border-white rounded-full -translate-x-1/2 -translate-y-1/2 shadow-lg"></div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="h-8 flex-1 rounded bg-surface-container-high border border-white/10 flex items-center px-sm gap-sm">
+<div class="w-4 h-4 rounded bg-primary-container"></div>
+<span class="font-code-md text-code-md text-on-surface-variant">#00F0FF</span>
+</div>
+<button class="w-8 h-8 rounded bg-surface-container-high border border-white/10 flex items-center justify-center text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">colorize</span></button>
+</div>
+</div>
+<!-- Sliders -->
+<div class="space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between font-label-caps text-label-caps text-on-surface-variant">
+<span>Brush Size</span>
+<span class="text-primary-container">45px</span>
+</div>
+<input class="w-full" max="100" min="1" type="range" value="45"/>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-caps text-label-caps text-on-surface-variant">
+<span>Strength</span>
+<span class="text-primary-container">80%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="80"/>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-caps text-label-caps text-on-surface-variant">
+<span>Hardness</span>
+<span class="text-primary-container">12%</span>
+</div>
+<input class="w-full" max="100" min="0" type="range" value="12"/>
+</div>
+</div>
+<!-- Tool Toggles -->
+<div class="flex gap-xs">
+<button class="flex-1 py-xs rounded bg-surface-container-high border border-white/10 text-on-surface-variant font-label-caps text-label-caps hover:bg-white/5 transition-colors">Symmetry</button>
+<button class="flex-1 py-xs rounded bg-primary-container/10 border border-primary-container/30 text-primary-container font-label-caps text-label-caps">Pressure</button>
+</div>
+</div>
+</aside>
+</div>
+<!-- Micro-interaction Scripts -->
+<script>
+        document.querySelectorAll('input[type="range"]').forEach(input => {
+            input.addEventListener('input', function() {
+                const valueSpan = this.parentElement.querySelector('span:last-child');
+                const suffix = this.getAttribute('max') == 100 && this.getAttribute('min') == 0 ? '%' : 'px';
+                valueSpan.textContent = this.value + suffix;
+            });
+        });
+
+        // Simulating canvas interaction feel
+        const canvasContainer = document.querySelector('main');
+        canvasContainer.addEventListener('mousedown', () => {
+            canvasContainer.style.cursor = 'grabbing';
+        });
+        canvasContainer.addEventListener('mouseup', () => {
+            canvasContainer.style.cursor = 'default';
+        });
+    </script>
+</body></html>
+
+<!-- Aether3D | Texture Studio -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether3D | Generation Pipeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131314;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #353436;
+            border-radius: 2px;
+        }
+        .glass-panel {
+            background: rgba(20, 20, 22, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-cyan {
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4));
+        }
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+        .scanline-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.5), transparent);
+            animation: scanline 4s linear infinite;
+            pointer-events: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#00e639",
+                      "primary-container": "#00f0ff",
+                      "surface": "#131314",
+                      "on-secondary-fixed-variant": "#00530e",
+                      "surface-container": "#201f20",
+                      "surface-container-highest": "#353436",
+                      "error": "#ffb4ab",
+                      "on-surface": "#e5e2e3",
+                      "surface-bright": "#3a393a",
+                      "on-tertiary-fixed-variant": "#474649",
+                      "on-background": "#e5e2e3",
+                      "on-primary-fixed": "#002022",
+                      "on-secondary-container": "#007117",
+                      "on-error-container": "#ffdad6",
+                      "primary-fixed": "#7df4ff",
+                      "surface-container-low": "#1c1b1c",
+                      "tertiary-fixed": "#e5e1e4",
+                      "on-primary-fixed-variant": "#004f54",
+                      "surface-container-high": "#2a2a2b",
+                      "on-error": "#690005",
+                      "on-surface-variant": "#b9cacb",
+                      "background": "#131314",
+                      "inverse-on-surface": "#313031",
+                      "inverse-primary": "#006970",
+                      "on-tertiary": "#303032",
+                      "on-secondary-fixed": "#002203",
+                      "tertiary-container": "#dbd8db",
+                      "on-tertiary-container": "#5f5e60",
+                      "secondary": "#ecffe3",
+                      "inverse-surface": "#e5e2e3",
+                      "primary": "#dbfcff",
+                      "tertiary": "#f8f4f7",
+                      "primary-fixed-dim": "#00dbe9",
+                      "tertiary-fixed-dim": "#c8c6c8",
+                      "on-primary-container": "#006970",
+                      "secondary-container": "#13ff43",
+                      "on-primary": "#00363a",
+                      "surface-tint": "#00dbe9",
+                      "on-tertiary-fixed": "#1b1b1d",
+                      "outline": "#849495",
+                      "secondary-fixed": "#72ff70",
+                      "surface-variant": "#353436",
+                      "error-container": "#93000a",
+                      "outline-variant": "#3b494b",
+                      "on-secondary": "#003907",
+                      "surface-dim": "#131314",
+                      "surface-container-lowest": "#0e0e0f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "gutter": "16px",
+                      "sidebar-width": "280px",
+                      "md": "16px",
+                      "sm": "12px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "base": "4px",
+                      "toolbar-height": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "code-md": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "label-caps": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-fixed overflow-hidden flex h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full w-[280px] bg-surface-container-lowest/90 backdrop-blur-2xl border-r border-white/10 z-40">
+<div class="p-lg flex items-center gap-sm">
+<div class="w-10 h-10 bg-primary-container flex items-center justify-center rounded">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary-container">Project Alpha</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant opacity-70">v2.4.0-stable</p>
+</div>
+</div>
+<nav class="flex-1 px-md mt-md">
+<div class="space-y-base">
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm bg-primary-container/10 text-primary-container border-r-2 border-primary-container font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">rebase_edit</span>
+<span>Generate</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">deployed_code</span>
+<span>Models</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">edit_square</span>
+<span>Editor</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">animation</span>
+<span>Animation</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</div>
+</nav>
+<div class="p-lg">
+<button class="w-full py-sm bg-surface-container-highest text-on-surface font-label-caps text-label-caps rounded border border-white/10 hover:bg-surface-bright transition-colors">
+                Upgrade Plan
+            </button>
+</div>
+</aside>
+<div class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="h-toolbar-height w-full bg-surface/80 backdrop-blur-xl flex justify-between items-center px-gutter border-b border-white/10 z-50">
+<div class="flex items-center gap-lg">
+<span class="font-headline-md text-headline-md font-bold text-primary-container tracking-tighter">Aether3D</span>
+<div class="hidden lg:flex items-center bg-surface-container-low px-sm py-1 rounded-sm border border-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm w-64 text-on-surface placeholder:text-on-surface-variant/40" placeholder="Search pipeline assets..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm">
+<button class="p-2 text-on-surface-variant hover:bg-surface-bright/50 transition-colors rounded transition-transform active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-bright/50 transition-colors rounded transition-transform active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<button class="bg-primary-container text-on-primary-fixed px-md py-1 font-label-caps text-label-caps font-bold transition-transform active:scale-95">
+                    New Project
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-white/20 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a high-tech digital avatar with bioluminescent circuitry patterns on dark skin, wearing sleek obsidian glasses reflecting a 3D interface. The aesthetic is ultra-modern, technical, and clean, perfectly fitting a professional 3D AI artist's profile image in a dark studio environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDerGYKNDWqt6J-fpGcTg9RvPnsvx3qPqZcZQK3Cmk5cCRMaQYgv65SRLMCrMCSekJBvib-oepCvC9JCjiLx6pPVCGiPDPUAT3oyyVtPmUE14iV6zfkF4osgTysbS5h0T09Z9SVs7KnEUm28r2hH-T04Vdia6Q9yZxPKwtPao59v8tKeoKMktk9wzhNxFTj5OiIJ-pB1cyoWyXjmf7q-oD5UlsOUmyZ20RrzvdJVwcjv552SvMEa33Cz2YCKwwM1dl2nl2rmv9CNK4Z"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-0">
+<!-- Left Column: Data Input -->
+<section class="h-full border-r border-white/10 overflow-y-auto bg-surface-container-low/30 p-lg custom-scrollbar">
+<div class="space-y-xl">
+<div>
+<h2 class="font-label-caps text-label-caps text-primary-container mb-sm">1. Input Dataset</h2>
+<div class="border-2 border-dashed border-white/10 rounded-lg p-xl flex flex-col items-center justify-center bg-surface-container hover:border-primary-container/40 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container transition-colors text-4xl mb-md">cloud_upload</span>
+<p class="font-body-sm text-body-sm text-on-surface text-center">Drop point clouds or image sequences</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant mt-xs">MAX 500MB (.obj, .ply, .png)</p>
+</div>
+</div>
+<div class="space-y-lg">
+<h2 class="font-label-caps text-label-caps text-primary-container">2. Configuration</h2>
+<div class="space-y-xs">
+<label class="font-label-caps text-label-caps text-on-surface-variant block uppercase tracking-widest text-[10px]">Generation Engine</label>
+<div class="relative">
+<select class="w-full bg-surface-container-highest border border-white/10 rounded-sm text-body-sm font-body-sm px-md py-sm appearance-none focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none">
+<option>GAN-v2 (Hyper-Realism)</option>
+<option>Voxel-Net (Structural)</option>
+<option>NeRF-Studio (Radiance Fields)</option>
+<option>Diffusion-3D (Artistic)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant block text-[10px]">Target Resolution</label>
+<span class="text-primary-container font-code-md text-code-md">1024 px</span>
+</div>
+<input class="w-full accent-primary-container bg-surface-container-highest h-1 rounded-lg appearance-none cursor-pointer" type="range"/>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant block text-[10px]">Latent Density</label>
+<span class="text-primary-container font-code-md text-code-md">0.82</span>
+</div>
+<input class="w-full accent-primary-container bg-surface-container-highest h-1 rounded-lg appearance-none cursor-pointer" type="range"/>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<label class="font-label-caps text-label-caps text-on-surface-variant block text-[10px]">Detail Sharpness</label>
+<span class="text-primary-container font-code-md text-code-md">0.45</span>
+</div>
+<input class="w-full accent-primary-container bg-surface-container-highest h-1 rounded-lg appearance-none cursor-pointer" type="range"/>
+</div>
+</div>
+</div>
+<div class="pt-lg border-t border-white/5">
+<button class="w-full py-md bg-primary-container text-on-primary-fixed font-label-caps text-label-caps font-bold rounded-sm glow-cyan flex items-center justify-center gap-sm hover:brightness-110 active:scale-[0.98] transition-all" id="initiatePipeline">
+<span class="material-symbols-outlined">bolt</span>
+                            Initialize AI Pipeline
+                        </button>
+</div>
+</div>
+</section>
+<!-- Right Column: Live Preview & Status -->
+<section class="h-full relative overflow-hidden bg-black flex flex-col">
+<!-- 3D Viewport Simulation -->
+<div class="flex-1 relative bg-surface-container-lowest/20">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full opacity-40" -->
+<div class="absolute inset-0 w-full h-full opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+    float noise = sin(uv.x * 10.0 + u_time) * cos(uv.y * 10.0 + u_time * 0.5);
+    vec3 color1 = vec3(0.039, 0.039, 0.043); // Dark background
+    vec3 color2 = vec3(0.05, 0.07, 0.1); // Subtle blue tint
+    vec3 finalColor = mix(color1, color2, noise * 0.2 + 0.1);
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+<div class="scanline-effect"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative w-96 h-96 border border-primary-container/20 rounded-full flex items-center justify-center">
+<div class="w-64 h-64 glass-panel rounded-full glow-cyan flex items-center justify-center relative overflow-hidden">
+<span class="material-symbols-outlined text-primary-container text-6xl animate-pulse">model_training</span>
+<div class="absolute bottom-12 w-32 h-1 bg-surface-container overflow-hidden rounded-full">
+<div class="h-full bg-primary-container w-[65%] shadow-[0_0_10px_#00f0ff]"></div>
+</div>
+</div>
+<!-- Circular Indicators -->
+<div class="absolute top-0 -translate-y-1/2 bg-surface px-md py-1 border border-primary-container/40 rounded-full font-code-md text-code-md text-primary-container">65% Processed</div>
+</div>
+</div>
+<!-- Viewport Overlays -->
+<div class="absolute top-lg right-lg space-y-sm">
+<button class="w-10 h-10 glass-panel rounded flex items-center justify-center text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="w-10 h-10 glass-panel rounded flex items-center justify-center text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">grid_on</span>
+</button>
+<button class="w-10 h-10 glass-panel rounded flex items-center justify-center text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">layers</span>
+</button>
+</div>
+<div class="absolute bottom-lg left-lg p-md glass-panel rounded-lg min-w-[200px]">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-xs">Active GPU Thread</p>
+<div class="flex items-end gap-1 h-8">
+<div class="w-1 bg-primary-container/20 h-[30%]"></div>
+<div class="w-1 bg-primary-container/40 h-[50%]"></div>
+<div class="w-1 bg-primary-container/60 h-[80%]"></div>
+<div class="w-1 bg-primary-container h-[95%] animate-pulse"></div>
+<div class="w-1 bg-primary-container/50 h-[40%]"></div>
+<div class="w-1 bg-primary-container/30 h-[20%]"></div>
+</div>
+</div>
+</div>
+<!-- Console Output -->
+<div class="h-48 glass-panel border-t border-white/10 p-md font-code-md text-code-md overflow-y-auto">
+<div class="flex items-center gap-sm mb-xs opacity-50">
+<span class="material-symbols-outlined text-[14px]">terminal</span>
+<span class="uppercase tracking-widest text-[10px]">Process Log: node_cluster_alpha</span>
+</div>
+<div class="space-y-1" id="logContent">
+<p class="text-secondary-fixed-dim">&gt;&gt; [SYSTEM] Handshake established with Aether3D-Core-v2</p>
+<p class="text-on-surface-variant">&gt;&gt; Analyzing input topology... (402,129 vertices found)</p>
+<p class="text-on-surface-variant">&gt;&gt; Generating volumetric latent space seeds...</p>
+<p class="text-primary-container">&gt;&gt; Interpolating latent space coordinates [0.442, 0.991, 0.123]</p>
+<p class="text-on-surface-variant">&gt;&gt; Optimization pass 1/128... Loss: 0.0421</p>
+<p class="text-on-surface-variant animate-pulse">&gt;&gt; Computing diffusion denoising... █ █ █ █ █ _ _ _</p>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+        // Micro-interaction for Log Console
+        const logContent = document.getElementById('logContent');
+        const logs = [
+            '>> Tensor core synchronization successful.',
+            '>> Normalizing mesh surface normals...',
+            '>> Texture synthesis started (U-Net architecture)...',
+            '>> Refining voxel density distribution...',
+            '>> Applying environmental lighting harmonics...'
+        ];
+
+        let logIndex = 0;
+        setInterval(() => {
+            const p = document.createElement('p');
+            p.className = 'text-on-surface-variant animate-pulse';
+            p.innerText = logs[logIndex % logs.length];
+            logContent.appendChild(p);
+            logContent.scrollTop = logContent.scrollHeight;
+            logIndex++;
+            
+            if (logContent.children.length > 10) {
+                logContent.removeChild(logContent.firstChild);
+            }
+        }, 3000);
+
+        // Initiate Button Feedback
+        document.getElementById('initiatePipeline').addEventListener('click', function() {
+            this.innerHTML = '<span class="material-symbols-outlined animate-spin">refresh</span> Pipeline Starting...';
+            setTimeout(() => {
+                this.innerHTML = '<span class="material-symbols-outlined">bolt</span> Initialize AI Pipeline';
+            }, 2000);
+        });
+    </script>
+</body></html>
+
+<!-- Aether3D | AI Generation Pipeline -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether3D - 3D Model Viewer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#00e639",
+                        "primary-container": "#00f0ff",
+                        "surface": "#131314",
+                        "on-secondary-fixed-variant": "#00530e",
+                        "surface-container": "#201f20",
+                        "surface-container-highest": "#353436",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e5e2e3",
+                        "surface-bright": "#3a393a",
+                        "on-tertiary-fixed-variant": "#474649",
+                        "on-background": "#e5e2e3",
+                        "on-primary-fixed": "#002022",
+                        "on-secondary-container": "#007117",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#7df4ff",
+                        "surface-container-low": "#1c1b1c",
+                        "tertiary-fixed": "#e5e1e4",
+                        "on-primary-fixed-variant": "#004f54",
+                        "surface-container-high": "#2a2a2b",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#b9cacb",
+                        "background": "#131314",
+                        "inverse-on-surface": "#313031",
+                        "inverse-primary": "#006970",
+                        "on-tertiary": "#303032",
+                        "on-secondary-fixed": "#002203",
+                        "tertiary-container": "#dbd8db",
+                        "on-tertiary-container": "#5f5e60",
+                        "secondary": "#ecffe3",
+                        "inverse-surface": "#e5e2e3",
+                        "primary": "#dbfcff",
+                        "tertiary": "#f8f4f7",
+                        "primary-fixed-dim": "#00dbe9",
+                        "tertiary-fixed-dim": "#c8c6c8",
+                        "on-primary-container": "#006970",
+                        "secondary-container": "#13ff43",
+                        "on-primary": "#00363a",
+                        "surface-tint": "#00dbe9",
+                        "on-tertiary-fixed": "#1b1b1d",
+                        "outline": "#849495",
+                        "secondary-fixed": "#72ff70",
+                        "surface-variant": "#353436",
+                        "error-container": "#93000a",
+                        "outline-variant": "#3b494b",
+                        "on-secondary": "#003907",
+                        "surface-dim": "#131314",
+                        "surface-container-lowest": "#0e0e0f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "8px",
+                        "gutter": "16px",
+                        "sidebar-width": "280px",
+                        "md": "16px",
+                        "sm": "12px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "base": "4px",
+                        "toolbar-height": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-lg": ["Inter"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(20, 20, 22, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .active-glow {
+            filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.4));
+            color: #00f0ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0A0A0B;
+            overflow: hidden;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary-container/30">
+<!-- Header Navigation Shell (Contextual Suppression Logic applied - minimized for focused viewport) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-gutter h-toolbar-height bg-surface/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-xs">
+<span class="font-headline-md text-headline-md font-bold text-primary-container tracking-tighter">Aether3D</span>
+<div class="h-4 w-[1px] bg-white/10 mx-xs"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Project Alpha / v2.4.0</span>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex gap-md">
+<button class="font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors">Dashboard</button>
+<button class="font-label-caps text-label-caps text-primary-container font-bold">Editor</button>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-on-surface transition-colors">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A professional user profile avatar in a dark studio setting, featuring a sleek, minimalist digital illustration with subtle cyan neon lighting accents on the edges. The character has a modern tech-expert aesthetic, consistent with a high-end 3D software environment. Soft cinematic lighting and obsidian background colors create a premium professional look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLhM3rx4EeeffLsT27T0zGSsOVtl1WLRoOxei9ljZ3A68KHfTsuvDngEgEpP6rd3VLGHkz9BiSuBsFa5JSDUXg8v9LOg7Ky64XDqfscX_cB0mDIEBkzW3Bv0Nu2xNzMKbyrq8oXfiwnYTiiJn91kH2cEgY126hHFTFT9qQWqRZcQe4nCQ1AYXRtfBWghQq3VIpYvL5fizA3apO9vZSTqSrzoS2gC4ee7V1PF8W227HmLQbR9Ao9I8Du_m9AwVVlL9EyCyfS8gMLhdQ"/>
+</div>
+</div>
+</header>
+<!-- 3D Viewport Main Canvas -->
+<main class="relative w-full h-screen">
+<!-- The Core Three.js Scene -->
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="absolute inset-0 w-full h-full z-0" -->
+<div class="absolute inset-0 w-full h-full z-0" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+container.appendChild(renderer.domElement);
+
+// Create a more "generative" looking object - a wireframe octahedron within a glass sphere
+const geometry = new THREE.OctahedronGeometry(1, 2);
+const material = new THREE.MeshPhongMaterial({
+    color: 0x00F0FF,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.8
+});
+const octahedron = new THREE.Mesh(geometry, material);
+scene.add(octahedron);
+
+const outerGeo = new THREE.SphereGeometry(1.2, 32, 32);
+const outerMat = new THREE.MeshPhongMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.1,
+    wireframe: false
+});
+const sphere = new THREE.Mesh(outerGeo, outerMat);
+scene.add(sphere);
+
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0x404040));
+
+camera.position.z = 3;
+
+function animate() {
+    requestAnimationFrame(animate);
+    octahedron.rotation.x += 0.005;
+    octahedron.rotation.y += 0.01;
+    sphere.rotation.y -= 0.002;
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+<!-- Viewport Controls Overlay (Top Center) -->
+<div class="absolute top-20 left-1/2 -translate-x-1/2 z-10">
+<div class="glass-panel flex items-center gap-xs p-xs rounded-full shadow-2xl">
+<button class="group p-xs rounded-full hover:bg-surface-bright/50 transition-all active:scale-95 flex items-center gap-xs px-sm" title="Rotate Camera">
+<span class="material-symbols-outlined active-glow">sync</span>
+<span class="font-label-caps text-label-caps hidden md:block">Rotate</span>
+</button>
+<div class="w-[1px] h-4 bg-white/10"></div>
+<button class="p-xs rounded-full hover:bg-surface-bright/50 transition-all active:scale-95" title="Fit to View">
+<span class="material-symbols-outlined">zoom_in_map</span>
+</button>
+<div class="w-[1px] h-4 bg-white/10"></div>
+<div class="flex items-center bg-surface-container-low rounded-full p-1 gap-1">
+<button class="px-sm py-1 rounded-full bg-primary-container text-on-primary-container font-label-caps text-label-caps">Shaded</button>
+<button class="px-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors">Wireframe</button>
+<button class="px-sm py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps transition-colors">X-Ray</button>
+</div>
+</div>
+</div>
+<!-- Left Panel: Version History -->
+<aside class="absolute left-gutter top-20 bottom-16 w-64 z-10 hidden lg:flex flex-col">
+<div class="glass-panel h-full rounded-xl flex flex-col overflow-hidden">
+<div class="p-md border-b border-white/10 bg-white/5">
+<h2 class="font-label-caps text-label-caps text-on-surface font-bold tracking-widest flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                        Version History
+                    </h2>
+</div>
+<div class="flex-1 overflow-y-auto p-xs space-y-xs custom-scrollbar">
+<!-- Current -->
+<div class="p-sm rounded bg-primary-container/10 border-l-2 border-primary-container">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-label-caps text-primary-container">v2.4.0 (Active)</span>
+<span class="font-code-md text-[10px] text-on-surface-variant opacity-50">Just now</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">Applied SubDiv modifier</p>
+</div>
+<!-- Previous Versions -->
+<div class="p-sm rounded hover:bg-surface-bright/30 transition-all cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant group-hover:text-on-surface">v2.3.9</span>
+<span class="font-code-md text-[10px] text-on-surface-variant opacity-50">2h ago</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface-variant/80">Material optimization</p>
+</div>
+<div class="p-sm rounded hover:bg-surface-bright/30 transition-all cursor-pointer group opacity-60">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant">v2.3.5</span>
+<span class="font-code-md text-[10px] text-on-surface-variant opacity-50">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Base mesh generation</p>
+</div>
+</div>
+<div class="p-sm border-t border-white/10 bg-white/5">
+<button class="w-full py-sm bg-surface-bright/50 border border-white/10 rounded font-label-caps text-label-caps hover:bg-primary-container hover:text-black transition-all">
+                        Create Checkpoint
+                    </button>
+</div>
+</div>
+</aside>
+<!-- Right Panel: Scene Settings -->
+<aside class="absolute right-gutter top-20 bottom-16 w-sidebar-width z-10 hidden md:flex flex-col">
+<div class="glass-panel h-full rounded-xl flex flex-col overflow-hidden">
+<div class="p-md border-b border-white/10 bg-white/5">
+<h2 class="font-label-caps text-label-caps text-on-surface font-bold tracking-widest flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">settings_input_component</span>
+                        Scene Inspector
+                    </h2>
+</div>
+<div class="flex-1 overflow-y-auto p-md space-y-lg custom-scrollbar">
+<!-- Section: Lighting -->
+<section>
+<h3 class="font-label-caps text-[10px] text-on-surface-variant mb-md uppercase tracking-tighter">Lighting &amp; Intensity</h3>
+<div class="space-y-md">
+<div>
+<div class="flex justify-between mb-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Direct Light</span>
+<span class="font-code-md text-code-md text-primary-container">1.2x</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[60%] relative">
+<div class="absolute right-0 top-0 h-full w-4 bg-white/40 blur-sm"></div>
+</div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ambient Occlusion</span>
+<span class="font-code-md text-code-md text-primary-container">0.8</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[40%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Environment Maps -->
+<section>
+<h3 class="font-label-caps text-[10px] text-on-surface-variant mb-md uppercase tracking-tighter">Environment Map (HDR)</h3>
+<div class="grid grid-cols-2 gap-xs">
+<button class="aspect-square rounded border-2 border-primary-container overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale brightness-50" data-alt="A cinematic 360-degree high dynamic range environment map of a futuristic cyber-industrial workshop. The setting features dark metallic surfaces, glowing orange machinery lights, and high-contrast atmospheric fog. The lighting is dramatic and technical, perfectly suited for realistic 3D model reflection testing in a dark studio aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxfdDGbaQYJQVQaMMOFB4bsLLi2lhvysmNY65UsGdx6pyjG5HGqSkPB97KSMF4PVU_JiD63La6YuJe7Vyxbm8OvMweq1hw1KwjimApNtV61piT175g8wX1ToiqvfdA9oJoVScCeKLghPnppZLtauncw6RFnLyxzd2RLLpA7589qQG9Hngw9XLpEOSLi6gMYHOrGfl2iNmw0s_yMm0N9L0MPxSkXDVNpJov3_AYbpvO8Osi6fBgc2c8mbe2t3j_uOWHVZkWOviQQKmo"/>
+<div class="absolute inset-0 bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</button>
+<button class="aspect-square rounded border border-white/10 overflow-hidden relative group hover:border-white/30 transition-all">
+<img class="w-full h-full object-cover grayscale opacity-40 group-hover:opacity-60 transition-all" data-alt="An expansive panoramic HDR image of a minimalist, brightly lit white studio with soft, diffused top-down lighting. The environment is clean and sterile, designed for showcasing 3D models with natural, neutral reflections and soft shadows. High-key lighting palette with subtle warm undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8YtoZb_D-diCP8rvTGrZvb2p_WHTuM3tcJ2Hujz3bNJusVAOG8zDhdQDscwCX_QlGNKYTDa24-5qe8dwLt0Dkqy9slttCJA75QHjgjcY3AtOqFhQdncss7zXhYHqd4qx6KWUCKMqmg7KYuewolGpTN8MEGzfMcDQ6gNbAfZZXWnkcNy-6O-3O1odgjBskyWNoCeGhWvQK4sWRZIBXGU1LVX_P-itKfvmbEdROqGwnYJVCxp-PzSfBxkV52k1FiU2bgqiLoQFA-4o5"/>
+</button>
+</div>
+</section>
+<!-- Section: Materials -->
+<section>
+<h3 class="font-label-caps text-[10px] text-on-surface-variant mb-md uppercase tracking-tighter">Selected Material</h3>
+<div class="p-sm bg-surface-container rounded border border-white/5 space-y-sm">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-container to-secondary-fixed-dim shadow-lg"></div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface">PBR_Anodized_Titanium</p>
+<p class="font-code-md text-[10px] text-on-surface-variant">#f0f0ff_metal</p>
+</div>
+</div>
+<div class="flex gap-xs">
+<div class="flex-1 h-8 glass-panel rounded flex items-center justify-center text-[10px] font-label-caps">Metallic</div>
+<div class="flex-1 h-8 glass-panel rounded flex items-center justify-center text-[10px] font-label-caps">Roughness</div>
+</div>
+</div>
+</section>
+</div>
+<div class="p-md bg-surface-container-low border-t border-white/10">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Realtime Engine</span>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim animate-pulse shadow-[0_0_8px_#00e639]"></div>
+<span class="font-code-md text-code-md text-secondary-fixed-dim">Online</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Bottom Bar: Model Metadata -->
+<footer class="absolute bottom-0 left-0 w-full h-12 glass-panel border-t-0 flex items-center px-gutter justify-between z-20">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">layers</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Polys:</span>
+<span class="font-code-md text-code-md text-primary-container">1,240,432</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">data_usage</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Size:</span>
+<span class="font-code-md text-code-md text-primary-container">42.5 MB</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">extension</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Format:</span>
+<span class="px-xs py-0.5 bg-surface-bright rounded text-primary-container font-code-md text-[10px] border border-primary-container/30">GLB/OBJ</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span class="font-code-md text-code-md">60 FPS</span>
+</div>
+<div class="h-4 w-[1px] bg-white/10"></div>
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-lg py-1 rounded-full hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-primary-container/20">
+                    Export Project
+                </button>
+</div>
+</footer>
+<!-- Viewport Overlays (Mini Gizmos) -->
+<div class="absolute bottom-16 right-gutter z-10 flex flex-col gap-xs">
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined">grid_on</span>
+</button>
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined">fullscreen</span>
+</button>
+</div>
+</main>
+<script>
+        // Micro-interactions for toolbars
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.classList.add('scale-95');
+            });
+            button.addEventListener('mouseup', () => {
+                button.classList.remove('scale-95');
+            });
+        });
+
+        // Toggle panel states or interactions could go here
+        console.log("Aether3D Model Viewer initialized.");
+    </script>
+</body></html>
+
+<!-- Aether3D | Model Viewer -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Library &amp; History | Aether3D</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#00e639",
+                    "primary-container": "#00f0ff",
+                    "surface": "#131314",
+                    "on-secondary-fixed-variant": "#00530e",
+                    "surface-container": "#201f20",
+                    "surface-container-highest": "#353436",
+                    "error": "#ffb4ab",
+                    "on-surface": "#e5e2e3",
+                    "surface-bright": "#3a393a",
+                    "on-tertiary-fixed-variant": "#474649",
+                    "on-background": "#e5e2e3",
+                    "on-primary-fixed": "#002022",
+                    "on-secondary-container": "#007117",
+                    "on-error-container": "#ffdad6",
+                    "primary-fixed": "#7df4ff",
+                    "surface-container-low": "#1c1b1c",
+                    "tertiary-fixed": "#e5e1e4",
+                    "on-primary-fixed-variant": "#004f54",
+                    "surface-container-high": "#2a2a2b",
+                    "on-error": "#690005",
+                    "on-surface-variant": "#b9cacb",
+                    "background": "#131314",
+                    "inverse-on-surface": "#313031",
+                    "inverse-primary": "#006970",
+                    "on-tertiary": "#303032",
+                    "on-secondary-fixed": "#002203",
+                    "tertiary-container": "#dbd8db",
+                    "on-tertiary-container": "#5f5e60",
+                    "secondary": "#ecffe3",
+                    "inverse-surface": "#e5e2e3",
+                    "primary": "#dbfcff",
+                    "tertiary": "#f8f4f7",
+                    "primary-fixed-dim": "#00dbe9",
+                    "tertiary-fixed-dim": "#c8c6c8",
+                    "on-primary-container": "#006970",
+                    "secondary-container": "#13ff43",
+                    "on-primary": "#00363a",
+                    "surface-tint": "#00dbe9",
+                    "on-tertiary-fixed": "#1b1b1d",
+                    "outline": "#849495",
+                    "secondary-fixed": "#72ff70",
+                    "surface-variant": "#353436",
+                    "error-container": "#93000a",
+                    "outline-variant": "#3b494b",
+                    "on-secondary": "#003907",
+                    "surface-dim": "#131314",
+                    "surface-container-lowest": "#0e0e0f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "gutter": "16px",
+                    "sidebar-width": "280px",
+                    "md": "16px",
+                    "sm": "12px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "base": "4px",
+                    "toolbar-height": "48px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "code-md": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0A0A0B;
+            color: #e5e2e3;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(20, 20, 22, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .active-glow {
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4));
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .model-card:hover .card-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-xl dark:bg-surface/80 border-b border-white/10 docked full-width top-0 z-50 flex justify-between items-center px-gutter w-full h-toolbar-height fixed">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary-container tracking-tighter">Aether3D</span>
+<div class="hidden md:flex items-center gap-sm ml-xl">
+<nav class="flex gap-md">
+<a class="text-on-surface-variant font-medium hover:bg-surface-bright/50 transition-colors duration-200 px-xs py-1 rounded" href="#">Explore</a>
+<a class="text-primary-container font-bold px-xs py-1 rounded" href="#">Library</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="hidden md:flex items-center bg-surface-container-low px-sm py-1 rounded border border-white/5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-48 text-on-surface ml-xs" placeholder="Search projects..." type="text"/>
+</div>
+<div class="flex items-center gap-xs">
+<button class="p-xs hover:bg-surface-bright/50 transition-colors duration-200 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-xs hover:bg-surface-bright/50 transition-colors duration-200 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<button class="ml-xs bg-primary-container text-on-primary text-label-caps font-bold py-1.5 px-md rounded active:scale-95 transition-transform">
+                    New Project
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest ml-xs border border-white/10 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional user profile portrait in a minimalist dark studio setting. The lighting is soft and directional, creating a sophisticated professional look with deep shadows and clean highlights, matching the electric cyan and obsidian aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8gNkRscy264rRr72Uz5NuF8mo8O9_CJREvIhn-oMYVvKCF6um7e1oitrdc7-OdkwOiUD0UX6DfHJVSFu1ItauXN9vgj65eupeJnzUxa_nDlIj3KzvUyk7EXHbbp0lfH-FaaeCSGjTamhupF-hrr2H43Nw3we-KKR8OVYOYVyFE_JSOCC--OQ1FY_ItVvxb_QG6dmyLOH2hlSGQL--twlMeJSx2xjuinhTAMOnN3pz3KjxzE9X0p58BF2Z5O5f09euA0UHfI7ijuLe"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest/90 backdrop-blur-2xl dark:bg-surface-container-lowest/90 border-r border-white/10 docked h-screen left-0 w-sidebar-width z-40 fixed hidden md:flex flex-col pt-toolbar-height">
+<div class="p-lg flex items-center gap-sm">
+<div class="w-10 h-10 rounded bg-primary-container/20 flex items-center justify-center border border-primary-container/30">
+<span class="material-symbols-outlined text-primary-container">deployed_code</span>
+</div>
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface font-bold">Project Alpha</h3>
+<p class="text-[10px] text-on-surface-variant opacity-70">v2.4.0-stable</p>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all rounded" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all rounded" href="#">
+<span class="material-symbols-outlined">rebase_edit</span>
+<span class="font-label-caps text-label-caps">Generate</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all rounded" href="#">
+<span class="material-symbols-outlined">deployed_code</span>
+<span class="font-label-caps text-label-caps">Models</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all rounded" href="#">
+<span class="material-symbols-outlined">edit_square</span>
+<span class="font-label-caps text-label-caps">Editor</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all rounded" href="#">
+<span class="material-symbols-outlined">animation</span>
+<span class="font-label-caps text-label-caps">Animation</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm bg-primary-container/10 text-primary-container border-r-2 border-primary-container transition-all rounded" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all rounded" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</nav>
+<div class="p-lg">
+<div class="bg-surface-container-highest/30 rounded-xl p-md border border-white/5">
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-xs">STORAGE USED</p>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden mb-xs">
+<div class="h-full bg-primary-container w-[72%] shadow-[0_0_8px_rgba(0,240,255,0.4)]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label-caps text-on-surface-variant mb-md">
+<span>14.4 GB</span>
+<span>20 GB</span>
+</div>
+<button class="w-full bg-surface-bright/50 hover:bg-surface-bright text-on-surface font-label-caps py-2 rounded transition-colors text-[11px]">
+                    Upgrade Plan
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-sidebar-width pt-toolbar-height min-h-screen relative overflow-hidden">
+<!-- Subtle Animated Background (Optional logic) -->
+<div class="absolute inset-0 pointer-events-none opacity-20">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="w-full h-full" -->
+<div class="w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+    float noise = sin(uv.x * 10.0 + u_time) * cos(uv.y * 10.0 + u_time * 0.5);
+    vec3 color1 = vec3(0.039, 0.039, 0.043); // Dark background
+    vec3 color2 = vec3(0.05, 0.07, 0.1); // Subtle blue tint
+    vec3 finalColor = mix(color1, color2, noise * 0.2 + 0.1);
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+</div>
+<div class="relative z-10 px-lg py-xl max-w-[1400px] mx-auto">
+<!-- Page Header & Filter Section -->
+<div class="flex flex-col gap-lg mb-xl">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Library &amp; History</h1>
+<p class="font-body-md text-on-surface-variant">Manage your generated 3D assets and workspace history.</p>
+</div>
+<!-- Control Bar -->
+<div class="glass-panel rounded-xl p-md flex flex-col md:flex-row gap-md items-center justify-between">
+<div class="flex items-center gap-md w-full md:w-auto">
+<!-- Search -->
+<div class="flex-1 md:flex-initial flex items-center bg-surface-container-lowest px-md py-2.5 rounded-lg border border-white/10 focus-within:border-primary-container/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full md:w-64 text-on-surface ml-xs placeholder:text-on-surface-variant/50" placeholder="Search by name or tag..." type="text"/>
+</div>
+<!-- Filters -->
+<div class="hidden lg:flex items-center gap-xs">
+<select class="bg-surface-container-lowest border-white/10 rounded-lg text-body-sm text-on-surface-variant px-md py-2.5 focus:ring-primary-container focus:border-primary-container">
+<option>All Categories</option>
+<option>Characters</option>
+<option>Environments</option>
+<option>Props</option>
+<option>Abstract</option>
+</select>
+<select class="bg-surface-container-lowest border-white/10 rounded-lg text-body-sm text-on-surface-variant px-md py-2.5 focus:ring-primary-container focus:border-primary-container">
+<option>Any Status</option>
+<option>Done</option>
+<option>In Progress</option>
+<option>Failed</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-xs w-full md:w-auto justify-end">
+<span class="text-label-caps text-on-surface-variant mr-xs">VIEW:</span>
+<button class="p-2 bg-primary-container/10 text-primary-container rounded border border-primary-container/30">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 hover:bg-surface-bright/50 text-on-surface-variant rounded transition-colors">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+</button>
+<div class="w-px h-6 bg-white/10 mx-xs"></div>
+<button class="flex items-center gap-xs px-md py-2.5 bg-surface-bright/50 hover:bg-surface-bright text-on-surface rounded-lg transition-colors border border-white/5">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+<span class="text-label-caps">Latest First</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Library Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-lg">
+<!-- Card 1 (Done) -->
+<div class="model-card glass-panel rounded-xl overflow-hidden group hover:border-primary-container/40 transition-all duration-300 flex flex-col h-full">
+<div class="relative aspect-square bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A hyper-realistic 3D render of a futuristic cybernetic character bust with glowing blue circuitry and translucent glass armor. The lighting is dramatic and dark, emphasizing the metallic textures and electric cyan highlights. The background is a deep obsidian void with subtle volumetric haze, matching a dark professional studio aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWn0Ijbr2yjRMd3D-herCDxfQTErULoCWdLsig2m4IPpIm3D11rO_ELn04PfEcEz4rCX8e15z8uJf8czOYV41fsrgimD76yPcP-U_O047W5mhwl-aiCkYV59fHWmo4BtZIF5pBaG4IP0238GH-1skRIQ6yVgejtDo7plgk-jSzI-7Ok5wiPBO8Fv0Mluq7-vt_ugvcCAi4GbOJTeNQs_PopNzEbDddN_G0h_tdUa27vY4v7pj0E9J4y9_OC-n9f7qmy6vKHMxOaQsA"/>
+<div class="absolute top-md left-md">
+<span class="px-xs py-0.5 bg-secondary-fixed-dim text-on-secondary font-label-caps text-[10px] rounded flex items-center gap-1 shadow-[0_0_8px_rgba(0,230,57,0.4)]">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+                                DONE
+                            </span>
+</div>
+<div class="card-actions absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center gap-md opacity-0 transform translate-y-4 transition-all duration-300">
+<button class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-bright text-on-surface flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-bright text-on-surface flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-base">
+<h4 class="font-headline-md text-[16px] text-on-surface truncate">CyberBust_V4</h4>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-md">
+<span class="font-label-caps text-[10px]">CHARACTER</span>
+<span class="w-1 h-1 rounded-full bg-white/20"></span>
+<span class="font-label-caps text-[10px]">OCT 12, 2023</span>
+</div>
+<div class="mt-auto pt-sm border-t border-white/5 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-primary-container/20 flex items-center justify-center text-[10px] font-bold text-primary-container">UE5</div>
+<div class="w-6 h-6 rounded-full border border-surface bg-secondary-fixed-dim/20 flex items-center justify-center text-[10px] font-bold text-secondary-fixed-dim">GLB</div>
+</div>
+<span class="text-on-surface-variant text-[11px] font-code-md">1.2M Polys</span>
+</div>
+</div>
+</div>
+<!-- Card 2 (In Progress) -->
+<div class="model-card glass-panel rounded-xl overflow-hidden group hover:border-primary-container/40 transition-all duration-300 flex flex-col h-full">
+<div class="relative aspect-square bg-surface-container-highest overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="text-center">
+<div class="w-12 h-12 border-2 border-primary-container/30 border-t-primary-container rounded-full animate-spin mx-auto mb-md"></div>
+<p class="text-label-caps text-primary-container font-bold tracking-widest active-glow">PROCESSING 84%</p>
+</div>
+</div>
+<img class="w-full h-full object-cover opacity-30 grayscale" data-alt="A blurred, low-resolution wireframe of a complex architectural structure being generated. Mathematical data streams and glowing blue point clouds are visible in a dark digital space. The aesthetic is highly technical, resembling a CAD workspace or a digital blueprint being brought to life in a dark studio setting with electric cyan accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHWwyahcPDfgiTR4X_Yuxs4hiuugkh5-iv8hBJ_yQxk4Y5PnkknCvf07WlFnfpI1NCeAZ702ovKtHeeNYw74qx29PtSnJ_7hDO_ZelL3L6vpLqPULE0ZvZlmiAQMUCkhG10vW1Qe_EHnRVCGY328mAIdI-ckYZxzl7fNijRAfmJ5M8pmKC4_QhbxDy-xLkuyhLAY7lr37RrqmvI-ZgRXVqxQ9I9xWKqg47sr3B18PcNFE0Crk2lndQmQXe4UIXqnLsP5K4v2Az_gsc"/>
+<div class="absolute top-md left-md">
+<span class="px-xs py-0.5 bg-primary-container text-on-primary-container font-label-caps text-[10px] rounded flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary-container animate-pulse"></span>
+                                IN PROGRESS
+                            </span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-base">
+<h4 class="font-headline-md text-[16px] text-on-surface truncate">Neon_Sky_Palace</h4>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-md">
+<span class="font-label-caps text-[10px]">ENVIRONMENT</span>
+<span class="w-1 h-1 rounded-full bg-white/20"></span>
+<span class="font-label-caps text-[10px]">OCT 14, 2023</span>
+</div>
+<div class="mt-auto">
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[84%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 (Done) -->
+<div class="model-card glass-panel rounded-xl overflow-hidden group hover:border-primary-container/40 transition-all duration-300 flex flex-col h-full">
+<div class="relative aspect-square bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A sleek, minimalist sci-fi gadget or handheld device with carbon fiber textures and soft orange indicator lights. The object is presented on a dark, reflective podium in a high-tech studio environment. The lighting is clean and sharp, highlighting the industrial design and premium material finishes of the prop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV-yI8EWXcGnNTb0d96OtTUVhKIQK1qmgAWPYGsEUxsL9dsAJ_XIx1lThc3WrQiHSMA1CSqXiCVtidW_0erJ0wmozbIh_OSzbAW5U8kQW0XW_zmLHqHp3uo9HA-Hg0bYFWTeIAHLW1CbP7GGpBT3sFyhvlQoHLi55MKriTZd7Sd5m7YH7qs2ostfsMrMhpMkF-Mv3UF7EtGyb7LaXrTEN4KLL0vK6U3d6HYZgxmyuzkn2-cnYKTFO3k3lSv04hVx-OA2CozyO6ofEz"/>
+<div class="absolute top-md left-md">
+<span class="px-xs py-0.5 bg-secondary-fixed-dim text-on-secondary font-label-caps text-[10px] rounded flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+                                DONE
+                            </span>
+</div>
+<div class="card-actions absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center gap-md opacity-0 transform translate-y-4 transition-all duration-300">
+<button class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-bright text-on-surface flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-bright text-on-surface flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-base">
+<h4 class="font-headline-md text-[16px] text-on-surface truncate">Tracker_Unit_Alpha</h4>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-md">
+<span class="font-label-caps text-[10px]">PROP</span>
+<span class="w-1 h-1 rounded-full bg-white/20"></span>
+<span class="font-label-caps text-[10px]">OCT 10, 2023</span>
+</div>
+<div class="mt-auto pt-sm border-t border-white/5 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-secondary-fixed-dim/20 flex items-center justify-center text-[10px] font-bold text-secondary-fixed-dim">GLB</div>
+</div>
+<span class="text-on-surface-variant text-[11px] font-code-md">450K Polys</span>
+</div>
+</div>
+</div>
+<!-- Card 4 (Done) -->
+<div class="model-card glass-panel rounded-xl overflow-hidden group hover:border-primary-container/40 transition-all duration-300 flex flex-col h-full">
+<div class="relative aspect-square bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="An abstract generative 3D sculpture resembling flowing liquid metal frozen in time. The surface is highly iridescent, reflecting a dark studio environment with vibrant magenta and cyan highlights. The form is organic and complex, floating in a dark obsidian void with soft floor reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVFX8YDIQvlVGh9bE0-_hXWbA3IsSOEPW2Sc1WVW61PS8WJVb9pqsmX1RG5M7GxAfdeOi2iyIzHvy2NSero9VoZG0Obf7UXvAKpg_n0bD8BXGddQZ3kdhbrSF8JslkGwl9fxo0JyF6j3dz-U01LyOYClfUnPP1-0hUUwbvfPPLCJig4emC9ivB9j7o3IoFaKjgNCrMacQzYLrcfKB4IhybMPuBb5n4w4X9kdMbsr0y6RMeTYU7GDp_2tw-c5_GAZoSML2jJgDZCzgh"/>
+<div class="absolute top-md left-md">
+<span class="px-xs py-0.5 bg-secondary-fixed-dim text-on-secondary font-label-caps text-[10px] rounded flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-secondary animate-pulse"></span>
+                                DONE
+                            </span>
+</div>
+<div class="card-actions absolute inset-0 bg-background/60 backdrop-blur-sm flex items-center justify-center gap-md opacity-0 transform translate-y-4 transition-all duration-300">
+<button class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-bright text-on-surface flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-bright text-on-surface flex items-center justify-center hover:scale-110 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-base">
+<h4 class="font-headline-md text-[16px] text-on-surface truncate">Liquid_Core_Gen</h4>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-md">
+<span class="font-label-caps text-[10px]">ABSTRACT</span>
+<span class="w-1 h-1 rounded-full bg-white/20"></span>
+<span class="font-label-caps text-[10px]">OCT 08, 2023</span>
+</div>
+<div class="mt-auto pt-sm border-t border-white/5 flex items-center justify-between">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full border border-surface bg-primary-container/20 flex items-center justify-center text-[10px] font-bold text-primary-container">UE5</div>
+</div>
+<span class="text-on-surface-variant text-[11px] font-code-md">2.4M Polys</span>
+</div>
+</div>
+</div>
+<!-- Card 5 (In Progress) -->
+<div class="model-card glass-panel rounded-xl overflow-hidden group hover:border-primary-container/40 transition-all duration-300 flex flex-col h-full">
+<div class="relative aspect-square bg-surface-container-highest overflow-hidden">
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="text-center">
+<div class="w-12 h-12 border-2 border-primary-container/30 border-t-primary-container rounded-full animate-spin mx-auto mb-md"></div>
+<p class="text-label-caps text-primary-container font-bold tracking-widest active-glow">PROCESSING 12%</p>
+</div>
+</div>
+<img class="w-full h-full object-cover opacity-30 grayscale" data-alt="A dense forest landscape wireframe in early generation stages. Sparse green point clouds and skeletal tree structures are emerging from a dark digital terrain. The environment is dark and atmospheric, with a sense of immense scale being built up through generative algorithms in a professional dark-mode workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjxuwkSLveVlAXHNqWr9kCE2C6RqRXVFsSYbSC7dxo4CIaCZ31_t-DGSZAL_w1tkj7N4_31yIi4MyIqLdN23TCJiUZJT7n2G1y4OtBWbfsTJ6c8KjA3FpsQa-cYtocNGtKUWz0J7o72Y4hPaL2Y5TCyiqB0q_dUcXT81EjIN3eGvUC_p1IJULQECQwEF1blmn_RAbj60QyExRtDveBws7KKvkr6yBRl2FvP8rLLL8Zu0Zs6ZgCqBirB2Rbi6by214YTeZA4IfOh0NX"/>
+<div class="absolute top-md left-md">
+<span class="px-xs py-0.5 bg-primary-container text-on-primary-container font-label-caps text-[10px] rounded flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary-container animate-pulse"></span>
+                                IN PROGRESS
+                            </span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-1">
+<div class="flex justify-between items-start mb-base">
+<h4 class="font-headline-md text-[16px] text-on-surface truncate">Deep_Forest_Biome</h4>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant mb-md">
+<span class="font-label-caps text-[10px]">ENVIRONMENT</span>
+<span class="w-1 h-1 rounded-full bg-white/20"></span>
+<span class="font-label-caps text-[10px]">OCT 15, 2023</span>
+</div>
+<div class="mt-auto">
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[12%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Repeatable empty states or 'Add New' placeholder -->
+<button class="border-2 border-dashed border-white/10 rounded-xl flex flex-col items-center justify-center p-xl gap-md group hover:border-primary-container/50 hover:bg-primary-container/5 transition-all">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary-container text-[32px]">add</span>
+</div>
+<span class="font-label-caps text-on-surface-variant group-hover:text-primary-container font-bold">NEW MODEL</span>
+</button>
+</div>
+<!-- Pagination/Load More (Subtle indicator) -->
+<div class="mt-xl py-lg flex items-center justify-center">
+<button class="px-xl py-3 rounded-full border border-white/10 hover:border-primary-container/50 hover:bg-primary-container/5 text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-md">
+<span class="text-label-caps font-bold">LOAD MORE ASSETS</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Filtered Suppression Check) -->
+<!-- Not rendered as this is a Library/Dashboard detail page with TopNavBar CTA -->
+<!-- Micro-interaction Scripts -->
+<script>
+        // Custom ripple effect or hover sounds could go here
+        document.querySelectorAll('.model-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for adding subtle hover noise/fx if needed
+            });
+        });
+
+        // Search highlight logic (simple mockup)
+        const searchInput = document.querySelector('input[placeholder="Search by name or tag..."]');
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value.toLowerCase();
+            document.querySelectorAll('.model-card').forEach(card => {
+                const title = card.querySelector('h4').textContent.toLowerCase();
+                if(title.includes(val)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body></html>
+
+<!-- Aether3D | Asset Library -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aether3D - Motion &amp; Animation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(20, 20, 22, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .timeline-track {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 100%;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .glow-cyan {
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4));
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#00e639",
+                      "primary-container": "#00f0ff",
+                      "surface": "#131314",
+                      "on-secondary-fixed-variant": "#00530e",
+                      "surface-container": "#201f20",
+                      "surface-container-highest": "#353436",
+                      "error": "#ffb4ab",
+                      "on-surface": "#e5e2e3",
+                      "surface-bright": "#3a393a",
+                      "on-tertiary-fixed-variant": "#474649",
+                      "on-background": "#e5e2e3",
+                      "on-primary-fixed": "#002022",
+                      "on-secondary-container": "#007117",
+                      "on-error-container": "#ffdad6",
+                      "primary-fixed": "#7df4ff",
+                      "surface-container-low": "#1c1b1c",
+                      "tertiary-fixed": "#e5e1e4",
+                      "on-primary-fixed-variant": "#004f54",
+                      "surface-container-high": "#2a2a2b",
+                      "on-error": "#690005",
+                      "on-surface-variant": "#b9cacb",
+                      "background": "#131314",
+                      "inverse-on-surface": "#313031",
+                      "inverse-primary": "#006970",
+                      "on-tertiary": "#303032",
+                      "on-secondary-fixed": "#002203",
+                      "tertiary-container": "#dbd8db",
+                      "on-tertiary-container": "#5f5e60",
+                      "secondary": "#ecffe3",
+                      "inverse-surface": "#e5e2e3",
+                      "primary": "#dbfcff",
+                      "tertiary": "#f8f4f7",
+                      "primary-fixed-dim": "#00dbe9",
+                      "tertiary-fixed-dim": "#c8c6c8",
+                      "on-primary-container": "#006970",
+                      "secondary-container": "#13ff43",
+                      "on-primary": "#00363a",
+                      "surface-tint": "#00dbe9",
+                      "on-tertiary-fixed": "#1b1b1d",
+                      "outline": "#849495",
+                      "secondary-fixed": "#72ff70",
+                      "surface-variant": "#353436",
+                      "error-container": "#93000a",
+                      "outline-variant": "#3b494b",
+                      "on-secondary": "#003907",
+                      "surface-dim": "#131314",
+                      "surface-container-lowest": "#0e0e0f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "gutter": "16px",
+                      "sidebar-width": "280px",
+                      "md": "16px",
+                      "sm": "12px",
+                      "xl": "32px",
+                      "lg": "24px",
+                      "base": "4px",
+                      "toolbar-height": "48px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "code-md": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "label-caps": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "code-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-xl dark:bg-surface/80 flex justify-between items-center px-gutter w-full h-toolbar-height docked full-width top-0 z-50 border-b border-white/10">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary-container tracking-tighter">Aether3D</span>
+<div class="hidden md:flex items-center gap-xs ml-xl">
+<button class="text-primary-container font-bold hover:bg-surface-bright/50 transition-colors duration-200 px-sm py-xs rounded">Motion</button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-bright/50 transition-colors duration-200 px-sm py-xs rounded">Workspace</button>
+<button class="text-on-surface-variant font-medium hover:bg-surface-bright/50 transition-colors duration-200 px-sm py-xs rounded">Collaborate</button>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="bg-primary-container text-on-primary-container font-label-caps text-label-caps px-md py-xs rounded hover:bg-primary-fixed transition-colors active:scale-95">New Project</button>
+<div class="flex gap-xs">
+<button class="p-xs text-on-surface-variant hover:bg-surface-bright/50 rounded transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-bright/50 rounded transition-colors active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/20">
+<img class="w-full h-full object-cover" data-alt="A close-up professional profile headshot of a digital artist in a dark studio setting. Subtle cyan rim lighting highlights the contours of the face against an obsidian background. The artist has a focused, creative expression, wearing sleek dark technical apparel. High-quality portrait photography style with shallow depth of field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV9VqT3Dz1_GlpHHCYk_os5RI9E1JDRH5AvZwGecufyHQLO5iUlBuGvGl356zXtsQwBVG9Uw5aT3wYXpY51UEH0lSz19JvCLRafXjPsZox-0L2tUqpUFkDrjue_jzzAbvoIbS7Do9_R4SB-RlRLn8Td6XGEPp-VGqtuSNPYWyCCXMRcTAzukgZr9nzZ7UZShRfXg7qVCuBA2nTidBvIoemqaz6GY5G__SDHjC5rgX8aK6UwwIZgKYleNuvekGSlDQDnaqlVHRdQUVA"/>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-48px)] mt-[48px]">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest/90 backdrop-blur-2xl dark:bg-surface-container-lowest/90 flex flex-col h-full border-r border-white/10 docked h-screen left-0 w-sidebar-width z-40">
+<div class="p-md flex items-center gap-sm border-b border-white/10">
+<div class="w-10 h-10 bg-primary-container/20 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">deployed_code</span>
+</div>
+<div>
+<h3 class="font-label-caps text-label-caps text-on-surface font-bold">Project Alpha</h3>
+<p class="text-[10px] text-on-surface-variant opacity-70">v2.4.0-stable</p>
+</div>
+</div>
+<div class="flex-1 py-md overflow-y-auto">
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">rebase_edit</span>
+<span class="font-label-caps text-label-caps">Generate</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">deployed_code</span>
+<span class="font-label-caps text-label-caps">Models</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">edit_square</span>
+<span class="font-label-caps text-label-caps">Editor</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm bg-primary-container/10 text-primary-container border-r-2 border-primary-container hover:bg-surface-container-highest/50 transition-all" href="#">
+<span class="material-symbols-outlined">animation</span>
+<span class="font-label-caps text-label-caps">Animation</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</a>
+<a class="group flex items-center gap-xs px-md py-sm text-on-surface-variant opacity-70 hover:bg-surface-container-highest/50 hover:text-on-surface transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</div>
+<div class="p-md mt-auto border-t border-white/10">
+<button class="w-full bg-surface-container-high text-primary-container font-label-caps text-label-caps py-sm rounded border border-primary-container/30 hover:bg-primary-container/10 transition-colors">Upgrade Plan</button>
+</div>
+</nav>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col relative bg-surface-dim overflow-hidden">
+<!-- 3D Viewport Area -->
+<div class="flex-1 relative">
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+container.appendChild(renderer.domElement);
+
+// Create a more "generative" looking object - a wireframe octahedron within a glass sphere
+const geometry = new THREE.OctahedronGeometry(1, 2);
+const material = new THREE.MeshPhongMaterial({
+    color: 0x00F0FF,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.8
+});
+const octahedron = new THREE.Mesh(geometry, material);
+scene.add(octahedron);
+
+const outerGeo = new THREE.SphereGeometry(1.2, 32, 32);
+const outerMat = new THREE.MeshPhongMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.1,
+    wireframe: false
+});
+const sphere = new THREE.Mesh(outerGeo, outerMat);
+scene.add(sphere);
+
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0x404040));
+
+camera.position.z = 3;
+
+function animate() {
+    requestAnimationFrame(animate);
+    octahedron.rotation.x += 0.005;
+    octahedron.rotation.y += 0.01;
+    sphere.rotation.y -= 0.002;
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+<!-- Viewport Controls Overlay -->
+<div class="absolute top-gutter left-gutter flex flex-col gap-xs z-10">
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-on-surface hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">videocam</span>
+</button>
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-on-surface hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">grid_on</span>
+</button>
+<button class="w-10 h-10 glass-panel rounded-full flex items-center justify-center text-on-surface hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">light_mode</span>
+</button>
+</div>
+<div class="absolute top-gutter right-gutter z-10">
+<div class="glass-panel rounded-lg px-md py-xs flex items-center gap-sm">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed-dim animate-pulse"></div>
+<span class="font-label-caps text-[10px] text-secondary-fixed-dim uppercase">Simulating</span>
+</div>
+<div class="h-4 w-px bg-white/10"></div>
+<span class="font-code-md text-body-sm text-primary-container">60.00 FPS</span>
+</div>
+</div>
+</div>
+<!-- Bottom Animation Timeline -->
+<div class="h-64 bg-surface-container-low border-t border-white/10 flex flex-col z-20">
+<!-- Timeline Header & Playback Controls -->
+<div class="h-12 border-b border-white/10 flex items-center justify-between px-md">
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-xs">
+<button class="p-xs text-on-surface hover:text-primary-container transition-colors"><span class="material-symbols-outlined">skip_previous</span></button>
+<button class="w-8 h-8 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center active:scale-90 transition-transform glow-cyan">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="p-xs text-on-surface hover:text-primary-container transition-colors"><span class="material-symbols-outlined">skip_next</span></button>
+<button class="ml-xs p-xs text-primary-container hover:bg-primary-container/10 rounded transition-colors"><span class="material-symbols-outlined">loop</span></button>
+</div>
+<div class="h-6 w-px bg-white/10"></div>
+<div class="flex items-center gap-sm font-code-md text-body-sm">
+<span class="text-primary-container">00:12:45</span>
+<span class="text-on-surface-variant">/</span>
+<span class="text-on-surface-variant">00:30:00</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<span class="font-label-caps text-[10px] text-on-surface-variant">FPS</span>
+<select class="bg-surface-container-highest border-none text-body-sm text-on-surface rounded px-sm py-1 focus:ring-1 focus:ring-primary-container">
+<option>24</option>
+<option>30</option>
+<option selected="">60</option>
+<option>120</option>
+</select>
+</div>
+<button class="flex items-center gap-xs px-md py-1 bg-surface-container-highest rounded-full text-on-surface hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="font-label-caps text-label-caps">Keyframe</span>
+</button>
+</div>
+</div>
+<!-- Timeline Tracks -->
+<div class="flex-1 overflow-hidden flex">
+<!-- Track Labels -->
+<div class="w-48 border-r border-white/10 flex flex-col py-xs bg-surface-container-lowest">
+<div class="px-md py-xs flex items-center justify-between group hover:bg-surface-container-highest cursor-pointer">
+<span class="font-label-caps text-[11px] text-on-surface opacity-80">Object Transformation</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100">visibility</span>
+</div>
+<div class="px-md py-xs flex items-center justify-between group hover:bg-surface-container-highest cursor-pointer">
+<span class="font-label-caps text-[11px] text-on-surface opacity-80">Lighting Intensity</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100">visibility</span>
+</div>
+<div class="px-md py-xs flex items-center justify-between group hover:bg-surface-container-highest cursor-pointer">
+<span class="font-label-caps text-[11px] text-on-surface opacity-80">Camera Path</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100">visibility</span>
+</div>
+<div class="px-md py-xs flex items-center justify-between group hover:bg-surface-container-highest cursor-pointer">
+<span class="font-label-caps text-[11px] text-on-surface opacity-80">Particle Flow</span>
+<span class="material-symbols-outlined text-[14px] opacity-0 group-hover:opacity-100">visibility</span>
+</div>
+</div>
+<!-- Main Track View -->
+<div class="flex-1 relative overflow-x-auto timeline-track">
+<!-- Playhead -->
+<div class="absolute top-0 bottom-0 w-[2px] bg-primary-container z-10 left-[35%] glow-cyan">
+<div class="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary-container rotate-45"></div>
+</div>
+<!-- Keyframes Rendering -->
+<div class="h-full flex flex-col py-xs">
+<div class="h-[28px] relative flex items-center">
+<div class="absolute left-[10%] w-2 h-2 bg-primary-container rotate-45"></div>
+<div class="absolute left-[25%] w-2 h-2 bg-primary-container rotate-45"></div>
+<div class="absolute left-[35%] w-2 h-2 bg-primary-container rotate-45 border-2 border-white shadow-lg"></div>
+<div class="absolute left-[60%] w-2 h-2 bg-primary-container rotate-45"></div>
+</div>
+<div class="h-[28px] relative flex items-center">
+<div class="absolute left-[5%] w-2 h-2 bg-primary-container rotate-45"></div>
+<div class="absolute left-[35%] w-2 h-2 bg-primary-container rotate-45 border-2 border-white"></div>
+<div class="absolute left-[80%] w-2 h-2 bg-primary-container rotate-45"></div>
+</div>
+<div class="h-[28px] relative flex items-center">
+<div class="absolute left-[0%] w-2 h-2 bg-primary-container rotate-45"></div>
+<div class="absolute left-[35%] w-2 h-2 bg-primary-container rotate-45 border-2 border-white"></div>
+<div class="absolute left-[100%] w-2 h-2 bg-primary-container rotate-45"></div>
+</div>
+<div class="h-[28px] relative flex items-center">
+<div class="absolute left-[20%] w-2 h-2 bg-primary-container rotate-45"></div>
+<div class="absolute left-[35%] w-2 h-2 bg-primary-container rotate-45 border-2 border-white"></div>
+<div class="absolute left-[45%] w-2 h-2 bg-primary-container rotate-45"></div>
+<div class="absolute left-[75%] w-2 h-2 bg-primary-container rotate-45"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Panel: Animation Presets -->
+<aside class="w-sidebar-width bg-surface-container-lowest/90 backdrop-blur-2xl border-l border-white/10 flex flex-col z-40">
+<div class="p-md border-b border-white/10">
+<h2 class="font-label-caps text-label-caps font-bold text-on-surface">Animation Presets</h2>
+</div>
+<div class="flex-1 p-md overflow-y-auto space-y-md">
+<!-- Preset Card: Orbit -->
+<div class="glass-panel p-sm rounded-lg group cursor-pointer hover:border-primary-container/50 transition-all active:scale-[0.98]">
+<div class="flex items-start justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary-container/10 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">sync</span>
+</div>
+<span class="font-body-sm font-medium text-on-surface">Orbit</span>
+</div>
+<button class="p-1 opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[18px]">add_circle</span></button>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Smooth 360° circular camera rotation around the object's focal point.</p>
+</div>
+<!-- Preset Card: Floating -->
+<div class="glass-panel p-sm rounded-lg group cursor-pointer border-primary-container/60 shadow-[0_0_15px_rgba(0,240,255,0.1)]">
+<div class="flex items-start justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary-container/20 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">waves</span>
+</div>
+<span class="font-body-sm font-medium text-on-surface">Floating</span>
+</div>
+<span class="bg-primary-container text-on-primary-container text-[8px] font-bold px-2 py-0.5 rounded-full uppercase">Active</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Subtle vertical oscillation with soft easing for a weightless zero-G effect.</p>
+</div>
+<!-- Preset Card: Turntable -->
+<div class="glass-panel p-sm rounded-lg group cursor-pointer hover:border-primary-container/50 transition-all active:scale-[0.98]">
+<div class="flex items-start justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary-container/10 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">rotate_right</span>
+</div>
+<span class="font-body-sm font-medium text-on-surface">Turntable</span>
+</div>
+<button class="p-1 opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[18px]">add_circle</span></button>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Constant speed rotation of the primary object on its local Y-axis.</p>
+</div>
+<!-- Preset Card: Pulse -->
+<div class="glass-panel p-sm rounded-lg group cursor-pointer hover:border-primary-container/50 transition-all active:scale-[0.98]">
+<div class="flex items-start justify-between mb-sm">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 bg-primary-container/10 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">favorite</span>
+</div>
+<span class="font-body-sm font-medium text-on-surface">Pulse</span>
+</div>
+<button class="p-1 opacity-0 group-hover:opacity-100 transition-opacity"><span class="material-symbols-outlined text-[18px]">add_circle</span></button>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">Rhythmic scaling of the mesh synchronized with global light intensity.</p>
+</div>
+</div>
+<!-- Parameters Section -->
+<div class="p-md bg-surface-container border-t border-white/10 space-y-md">
+<h3 class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">Active Parameters</h3>
+<div class="space-y-sm">
+<div class="flex items-center justify-between">
+<span class="text-[11px] text-on-surface opacity-70">Intensity</span>
+<span class="text-[11px] font-code-md text-primary-container">0.85</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[85%]"></div>
+</div>
+</div>
+<div class="space-y-sm">
+<div class="flex items-center justify-between">
+<span class="text-[11px] text-on-surface opacity-70">Duration</span>
+<span class="text-[11px] font-code-md text-primary-container">4.2s</span>
+</div>
+<div class="h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[42%]"></div>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-label-caps text-label-caps py-sm rounded mt-md hover:bg-primary-fixed transition-colors">Apply Changes</button>
+</div>
+</aside>
+</div>
+<script>
+        // Micro-interaction for playhead movement simulation
+        let isPlaying = false;
+        const playButton = document.querySelector('button .material-symbols-outlined[style*="FILL"]');
+        const playhead = document.querySelector('.absolute.top-0.bottom-0.w-\\[2px\\]');
+        
+        playButton.parentElement.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            playButton.textContent = isPlaying ? 'pause' : 'play_arrow';
+            
+            if (isPlaying) {
+                playhead.style.transition = 'left 30s linear';
+                playhead.style.left = '100%';
+            } else {
+                const currentPos = getComputedStyle(playhead).left;
+                playhead.style.transition = 'none';
+                playhead.style.left = currentPos;
+            }
+        });
+
+        // Keyframe hover effect
+        document.querySelectorAll('.relative.flex.items-center div').forEach(kf => {
+            kf.addEventListener('mouseenter', () => {
+                kf.classList.add('scale-150', 'glow-cyan');
+                kf.style.zIndex = '20';
+            });
+            kf.addEventListener('mouseleave', () => {
+                kf.classList.remove('scale-150', 'glow-cyan');
+                kf.style.zIndex = 'auto';
+            });
+        });
+    </script>
+</body></html>
+
+<!-- Aether3D | Motion Editor -->
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_SHADER_START:ANIMATION_1 class="fixed inset-0 w-full h-full" -->
+<div class="fixed inset-0 w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+void main() {
+    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+    float noise = sin(uv.x * 10.0 + u_time) * cos(uv.y * 10.0 + u_time * 0.5);
+    vec3 color1 = vec3(0.039, 0.039, 0.043); // Dark background
+    vec3 color2 = vec3(0.05, 0.07, 0.1); // Subtle blue tint
+    vec3 finalColor = mix(color1, color2, noise * 0.2 + 0.1);
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+</body>
+</html>
+
+
+<!-- Shader -->
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+<!-- STITCH_THREEJS_START:ANIMATION_2 class="fixed inset-0 w-full h-full bg-transparent" -->
+<div class="fixed inset-0 w-full h-full bg-transparent" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_2" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_2');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  const width = container.clientWidth || window.innerWidth;
+const height = container.clientHeight || window.innerHeight;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+renderer.setSize(width, height);
+container.appendChild(renderer.domElement);
+
+// Create a more "generative" looking object - a wireframe octahedron within a glass sphere
+const geometry = new THREE.OctahedronGeometry(1, 2);
+const material = new THREE.MeshPhongMaterial({
+    color: 0x00F0FF,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.8
+});
+const octahedron = new THREE.Mesh(geometry, material);
+scene.add(octahedron);
+
+const outerGeo = new THREE.SphereGeometry(1.2, 32, 32);
+const outerMat = new THREE.MeshPhongMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0.1,
+    wireframe: false
+});
+const sphere = new THREE.Mesh(outerGeo, outerMat);
+scene.add(sphere);
+
+const light = new THREE.DirectionalLight(0xffffff, 1);
+light.position.set(5, 5, 5);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0x404040));
+
+camera.position.z = 3;
+
+function animate() {
+    requestAnimationFrame(animate);
+    octahedron.rotation.x += 0.005;
+    octahedron.rotation.y += 0.01;
+    sphere.rotation.y -= 0.002;
+    renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+});
+
+animate();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_2 -->
+</body>
+</html>
